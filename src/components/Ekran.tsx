@@ -28,7 +28,7 @@ export function Ekran({ children, kaydirilabilir = true, yenile }: Props) {
           automaticallyAdjustKeyboardInsets
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
-          refreshControl={yenile ? <RefreshControl refreshing={yenileniyor} onRefresh={cek} tintColor={renk.birincil} /> : undefined}
+          refreshControl={yenile ? <RefreshControl refreshing={yenileniyor} onRefresh={cek} tintColor={renk.birincilParlak} /> : undefined}
         >
           {children}
         </ScrollView>

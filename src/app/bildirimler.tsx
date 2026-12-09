@@ -1,4 +1,4 @@
-import { Redirect } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,6 +15,7 @@ import { bosluk, renk, yaricap, yazi } from "@/theme";
 // Bildirim kutusu (GET /api/notifications). Müşteri ve usta akışından zil ile açılır.
 export default function Bildirimler() {
   const { kullanici } = useOturum();
+  const router = useRouter();
   const onizleme = kullanici?.id === "onizleme";
 
   const getir = useCallback(
@@ -33,7 +34,15 @@ export default function Bildirimler() {
   const okunmamis = liste.filter((b) => !b.readAt).length;
 
   // İyimser güncelleme: ekran hemen değişir, sunucu çağrısı arkada yapılır.
+  // Talebe bağlı bildirim (teklif, atama, randevu...) ilgili işin detayını açar.
+  const isiAc = (b: Bildirim) => {
+    if (!b.serviceRequestId || b.type === "General") return;
+    if (kullanici?.role === "Customer") router.push({ pathname: "/(musteri)/is/[id]", params: { id: b.serviceRequestId } });
+    else if (kullanici?.role === "Technician") router.push({ pathname: "/(usta)/is/[id]", params: { id: b.serviceRequestId } });
+  };
+
   const oku = (b: Bildirim) => {
+    isiAc(b);
     if (b.readAt) return;
     setListe((l) => l.map((x) => (x.id === b.id ? { ...x, readAt: new Date().toISOString() } : x)));
     bildirimiOkunduYap(b.id).catch(() => {
@@ -102,7 +111,7 @@ const styles = StyleSheet.create({
     borderColor: renk.kenarlik,
     padding: bosluk.lg,
   },
-  okunmamis: { borderColor: renk.birincil, backgroundColor: "#F7FAFF" },
+  okunmamis: { borderColor: renk.birincil, backgroundColor: renk.birincilAcik },
   nokta: { width: 10, height: 10, borderRadius: 5, backgroundColor: renk.vurgu, marginTop: 6 },
   metin: { flex: 1, gap: 4 },
   baslik: { fontSize: 15, fontWeight: "800", color: renk.metin },

@@ -285,10 +285,10 @@ const styles = StyleSheet.create({
   cekekAciklama: {
     fontSize: 14,
     lineHeight: 22,
-    color: renk.soluk,
+    color: renk.metinSoluk,
   },
   bosMesaj: {
-    color: renk.soluk,
+    color: renk.metinSoluk,
     marginBottom: bosluk.md,
   },
   hata: {

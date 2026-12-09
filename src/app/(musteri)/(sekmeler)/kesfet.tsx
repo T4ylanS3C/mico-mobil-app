@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "flex-start",
   },
-  selam: { color: "#9FB3D6", fontSize: 12, fontWeight: "700", letterSpacing: 1.5 },
+  selam: { color: renk.koyuUzeriSoluk, fontSize: 12, fontWeight: "700", letterSpacing: 1.5 },
   karsilamaBaslik: { color: "#fff", fontSize: 26, fontWeight: "800", marginTop: bosluk.xs },
   tekneEkle: {
     flexDirection: "row",

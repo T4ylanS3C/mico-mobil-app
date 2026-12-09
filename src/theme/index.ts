@@ -1,13 +1,18 @@
-// Ekran görüntülerindeki renkler ve ölçüler (web sitesi mobil görünümü).
+// Uygulamanın renkleri ve ölçüleri. Renk değişikliği yalnız buradan yapılır (devir raporu 16.6).
+// Tema: antrasit + deniz turkuazı. Butonlarda ve metinde kullanılan turkuaz (#0A7F8B), beyaz yazıyla
+// WCAG AA kontrastını (4.5:1) sağlayacak kadar koyudur; daha parlak ton (#0E9AA7) simge ve süslemelerde kullanılır.
 export const renk = {
-  birincil: "#243F73", // orta buton, ana düğmeler
-  birincilKoyu: "#0F1F3D", // başlıklar, koyu metin
-  arkaplan: "#F3F7FB",
+  birincil: "#0A7F8B", // ana düğmeler, seçili sekme yazısı, bağlantılar (beyaz üstünde 4.75:1)
+  birincilParlak: "#0E9AA7", // simgeler, orta buton, yenileme göstergesi
+  birincilAcik: "#EAF6F7", // okunmamış bildirim, seçili kart zemini
+  birincilKoyu: "#1F2A37", // antrasit: başlık alanları, seçili çip ve sekme
+  koyuUzeriSoluk: "#A9C7CB", // antrasit zemin üstündeki ikincil yazı (8:1)
+  arkaplan: "#F3F8F8",
   kart: "#FFFFFF",
-  kenarlik: "#E3E8EF",
-  metin: "#0F1F3D",
-  metinSoluk: "#7C8AA3",
-  cipArkaplan: "#E8EEF8",
+  kenarlik: "#E1E8EA",
+  metin: "#1F2A37",
+  metinSoluk: "#637381",
+  cipArkaplan: "#E3F5F6",
   vurgu: "#E8541E", // bildirim zili
   basari: "#2E9E6B",
   hata: "#D64545",

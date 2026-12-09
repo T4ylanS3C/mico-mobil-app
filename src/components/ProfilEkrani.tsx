@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   avatarYazi: { color: "#fff", fontSize: 22, fontWeight: "800" },
   ustMetin: { flex: 1, gap: 2 },
   ustAd: { color: "#fff", fontSize: 20, fontWeight: "800" },
-  ustAlt: { color: "#9FB3D6", fontSize: 13 },
+  ustAlt: { color: renk.koyuUzeriSoluk, fontSize: 13 },
   uyari: {
     flexDirection: "row",
     gap: bosluk.sm,

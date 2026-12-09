@@ -18,6 +18,9 @@ export const takvimiGetir = (yil: number, ay: number) =>
 export const talepOlustur = (girdi: TalepGirdisi) =>
   istek<TalepOlusturSonucu>("/api/requests", govde(girdi));
 
+// Teklifi onaylar; usta işe başlayabilir (kendi backend'imizde kart ödemesi gerekmez).
+export const teklifiOnayla = (id: string) => istek<TalepDetayi>(`/api/requests/${id}/quote/approve`, govde());
+
 export const teklifiReddet = (id: string, neden: string | null) =>
   istek<TalepDetayi>(`/api/requests/${id}/quote/reject`, govde({ reason: neden }));
 

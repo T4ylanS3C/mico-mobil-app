@@ -51,5 +51,5 @@ export default function TekneKarnesi() {
 const styles = StyleSheet.create({
   ust: { gap: 4, backgroundColor: renk.birincilKoyu, borderRadius: yaricap.lg, padding: bosluk.xl },
   ad: { color: "#fff", fontSize: 26, fontWeight: "800" },
-  alt: { color: "#9FB3D6", fontSize: 14 },
+  alt: { color: renk.koyuUzeriSoluk, fontSize: 14 },
 });

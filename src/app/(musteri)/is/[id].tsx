@@ -8,12 +8,12 @@ import { IsOzeti } from "@/components/IsOzeti";
 import { MetinGirdisi } from "@/components/MetinGirdisi";
 import { RandevuDegisikligi } from "@/components/RandevuDegisikligi";
 import { VeriDurumu } from "@/components/VeriDurumu";
-import { talebiGeriCek, talepGetir, teklifiReddet } from "@/lib/api/talepler";
+import { talebiGeriCek, talepGetir, teklifiOnayla, teklifiReddet } from "@/lib/api/talepler";
 import { useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
 
-// Müşteri iş detayı (GET /api/requests/{id}): ortak özet + teklif geldiğinde reddetme.
-// Teklif onayı kart ödemesi gerektirir; kart ödemeleri şu an kapalı olduğundan onay mobilde yok.
+// Müşteri iş detayı (GET /api/requests/{id}): ortak özet + teklif geldiğinde onaylama veya reddetme.
+// Kendi backend'imizde teklif onayı kart ödemesi gerektirmez (POST /api/requests/{id}/quote/approve).
 export default function IsDetayi() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const getir = useCallback(() => talepGetir(id), [id]);
@@ -24,6 +24,20 @@ export default function IsDetayi() {
   const [neden, setNeden] = useState("");
   const [yukleniyor, setYukleniyor] = useState(false);
   const [hata, setHata] = useState<string | null>(null);
+  const [onayliyor, setOnayliyor] = useState(false);
+
+  const onayla = async () => {
+    setHata(null);
+    setOnayliyor(true);
+    try {
+      await teklifiOnayla(id);
+      is.yenile();
+    } catch (e) {
+      setHata(e instanceof Error ? e.message : "Teklif onaylanamadı.");
+    } finally {
+      setOnayliyor(false);
+    }
+  };
 
   // Teklif gelmişse teklifi reddeder, gelmemişse (Requested) talebi geri çeker.
   const reddet = async () => {
@@ -78,8 +92,7 @@ export default function IsDetayi() {
             <View style={styles.kutu}>
               <Text style={styles.baslik}>Teklif sizin onayınızı bekliyor</Text>
               <Text style={yazi.soluk}>
-                Teklifi onaylamak kart ödemesi gerektirir ve kart ödemeleri şu an kapalı. Onay, ödeme açıldığında yapılabilecek.
-                İsterseniz teklifi reddedebilirsiniz (keşif bedeli iade edilmez).
+                Teklifi onaylarsanız usta işe başlar. Reddederseniz talep kapanır.
               </Text>
               {redAcik ? (
                 <>
@@ -95,7 +108,11 @@ export default function IsDetayi() {
                   <Dugme ikincil yazi="Vazgeç" basildi={() => setRedAcik(false)} />
                 </>
               ) : (
-                <Dugme ikincil yazi="Teklifi reddet" basildi={() => setRedAcik(true)} />
+                <>
+                  {hata ? <Text style={styles.hata}>{hata}</Text> : null}
+                  <Dugme yazi="Teklifi onayla" basildi={onayla} yukleniyor={onayliyor} />
+                  <Dugme ikincil yazi="Teklifi reddet" basildi={() => setRedAcik(true)} />
+                </>
               )}
             </View>
           ) : null}

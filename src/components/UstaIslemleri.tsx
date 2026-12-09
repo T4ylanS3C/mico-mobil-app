@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";
 import type { YuklenenFoto } from "@/lib/api/dosyalar";
@@ -23,6 +24,7 @@ const sayi = (s: string) => (s.trim() === "" ? null : Number(s.trim().replace(",
 // Ustanın bir işte yapabildikleri; işin durumuna göre değişir:
 // atama kabul/red → keşif sonrası teklif → onay sonrası başlat → günlük notu/fotoğraf → tamamla (rapor zorunlu).
 export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: () => void }) {
+  const router = useRouter();
   const [panel, setPanel] = useState<Panel>(null);
   const [yukleniyor, setYukleniyor] = useState(false);
   const [hata, setHata] = useState<string | null>(null);
@@ -121,7 +123,23 @@ export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: (
             <Dugme
               yazi="Atamayı reddet"
               yukleniyor={yukleniyor}
-              basildi={() => (neden.trim() ? void calistir(() => atamayiReddet(talep.id, neden.trim()), () => setNeden("")) : setHata("Bir neden yazın."))}
+              basildi={() =>
+                neden.trim()
+                  ? void (async () => {
+                      // Reddedilen iş artık ustaya görünmez; ekranı tazelemek yerine listeye dönülür.
+                      setHata(null);
+                      setYukleniyor(true);
+                      try {
+                        await atamayiReddet(talep.id, neden.trim());
+                        Alert.alert("Atama reddedildi", "Operasyon ekibine iletildi.");
+                        router.back();
+                      } catch (e) {
+                        setHata(e instanceof Error ? e.message : "İşlem yapılamadı.");
+                        setYukleniyor(false);
+                      }
+                    })()
+                  : setHata("Bir neden yazın.")
+              }
             />
             <Dugme ikincil yazi="Vazgeç" basildi={() => ac(null)} />
           </>

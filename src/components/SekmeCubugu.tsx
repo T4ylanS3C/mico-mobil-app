@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: renk.birincil,
+    backgroundColor: renk.birincilParlak,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 4,

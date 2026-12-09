@@ -65,6 +65,7 @@ export function IsOzeti({ talep: t }: { talep: TalepDetayi }) {
         <View style={styles.kutu}>
           <Text style={styles.bolum}>USTA TEKLİFİ</Text>
           <Text style={styles.tutar}>{paraYaz(t.quotedTotalAmount)}</Text>
+          <Text style={yazi.soluk}>KDV dahil</Text>
           {t.quoteNote ? <Text style={yazi.govde}>{t.quoteNote}</Text> : null}
         </View>
       ) : null}
