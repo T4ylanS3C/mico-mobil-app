@@ -3,33 +3,48 @@
 Başarı kriteri: keşif → teklif → onay → hizmet → rapor akışı en az 20 senaryoda hatasız tamamlanmalı. Aşağıdaki liste
 bu akışı ve çevresini kapsar. Her senaryonun yanına sonucu (✅ geçti / ❌ kaldı) ve tarihi yazın.
 
-> ⚠️ Canlı sisteme gerçek kayıt yazar. Deneme kayıtlarına "TEST" adı verin, işiniz bitince silin. Teklif onayı kart
-> ödemesi gerektirir ve kart ödemeleri kapalıyken yapılamaz; bu senaryolar "ödeme açıkken" işaretlidir.
+> Uygulama artık kendi backend'imize bağlı (`mico-usta-backend`). Deneme kayıtlarına "TEST" adı verin. Teklif onayı
+> kart ödemesi olmadan yapılır.
+>
+> **10.12.2026 sonucu: 22/22 geçti.** Senaryolar uygulamanın web sürümünde (localhost:8081), boş bir veritabanında,
+> gerçek tıklamalarla otomatik koşturuldu. Betikler: [scripts/senaryo-testi](scripts/senaryo-testi/README.md),
+> ekran görüntüleri: [docs/test-sonuclari](docs/test-sonuclari/). Koşum sırasında bulunan ve düzeltilen hatalar
+> aşağıda. Kamera, telefon konumu ve uygulamayı kapatıp açma gibi cihaza özgü adımlar telefonda ayrıca doğrulanmalı.
 
 | # | Rol | Senaryo | Beklenen sonuç | Sonuç |
 |---|---|---|---|---|
-| 1 | Müşteri | Telefon numarasıyla kod isteyip girişi doğrula | Müşteri akışı (Keşfet) açılır | |
-| 2 | Müşteri | Hatalı kod gir | Anlaşılır hata mesajı, giriş olmaz | |
-| 3 | Müşteri | Uygulamayı kapatıp yeniden aç | Yeniden giriş istenmez, oturum geri gelir | |
-| 4 | Müşteri | Keşfet'te bir kategoriye bas | Hizmetler o kategori seçili açılır | |
-| 5 | Müşteri | Hizmetlerde "dümen" ara | Dümen hizmeti listelenir (Türkçe karakter olmadan da) | |
-| 6 | Müşteri | Bir hizmetin detayını aç | Açıklama, kapsam, süre, keşif bedeli görünür | |
-| 7 | Müşteri | Tekne ekle (fotoğraflı) | Teknelerim'de görünür, fotoğraf küçük resimde çıkar | |
-| 8 | Müşteri | Tekneyi düzenle, birincil yap | Değişiklik kaydedilir, fotoğraf korunur | |
-| 9 | Müşteri | Tekne yokken talep oluşturmayı dene | "Önce tekne tanımlayın" yönlendirmesi | |
-| 10 | Müşteri | Keşif talebi oluştur (fotoğraf + açıklama) | "Talebiniz alındı", İşlerim > Aktif'te görünür | |
-| 11 | Müşteri | "Sorunu tarif edin" ile kategori öner | Öneri listesi gelir, öneriye basınca talep formu açılır | |
-| 12 | Müşteri | Profilde ad ve bildirim tercihini değiştir | "Kaydedildi", yeniden açınca kalıcı | |
-| 13 | Müşteri | Marinalarda "Bana yakın" dene | Yakından uzağa sıralı, km görünür | |
-| 14 | Usta | Usta hesabıyla giriş | Usta akışı (İşlerim) açılır | |
-| 15 | Usta | Atanan işi kabul et | İş "kabul bekliyor" etiketinden çıkar | |
-| 16 | Usta | Keşif sonrası fiyat teklifi ver (fotoğraflı) | Durum "Teklif verildi", müşteride teklif görünür | |
-| 17 | Müşteri | Gelen teklifi reddet (neden yaz) | Durum "İptal edildi", neden süreçte görünür | |
-| 18 | Müşteri | Teklifi onayla (ödeme açıkken) | Durum "Onaylandı" | |
-| 19 | Usta | Onaylı işi başlat, ilerleme notu + fotoğraf ekle | Müşteride 5 saniye içinde süreçte görünür | |
-| 20 | Usta | İşi tamamla (servis raporu ile) | Durum "Tamamlandı", müşteri geçmişte görür | |
-| 21 | İkisi | Bildirim kutusu ve zil rozeti | Yeni gelişmede rozet artar, okununca azalır | |
-| 22 | Müşteri | Hizmet listesini internet kapalıyken aç | "Yüklenemedi" ve "Tekrar dene" | |
+| 1 | Müşteri | Telefon numarasıyla kod isteyip girişi doğrula | Müşteri akışı (Keşfet) açılır | ✅ 10.12 web |
+| 2 | Müşteri | Hatalı kod gir | Anlaşılır hata mesajı, giriş olmaz | ✅ 10.12 web — "Doğrulama kodu hatalı." |
+| 3 | Müşteri | Uygulamayı kapatıp yeniden aç | Yeniden giriş istenmez, oturum geri gelir | ✅ 10.12 web (sayfa yenileme) — telefonda da denenecek |
+| 4 | Müşteri | Keşfet'te bir kategoriye bas | Hizmetler o kategori seçili açılır | ✅ 10.12 web |
+| 5 | Müşteri | Hizmetlerde "dümen" ara | Dümen hizmeti listelenir (Türkçe karakter olmadan da) | ✅ 10.12 web — "dumen" → Hidrolik Dümen Servisi |
+| 6 | Müşteri | Bir hizmetin detayını aç | Açıklama, kapsam, süre, keşif bedeli görünür | ✅ 10.12 web |
+| 7 | Müşteri | Tekne ekle (fotoğraflı) | Teknelerim'de görünür, fotoğraf küçük resimde çıkar | ✅ 10.12 web |
+| 8 | Müşteri | Tekneyi düzenle, birincil yap | Değişiklik kaydedilir, fotoğraf korunur | ✅ 10.12 web (ilk koşuda ❌, düzeltildi) |
+| 9 | Müşteri | Tekne yokken talep oluşturmayı dene | "Önce tekne tanımlayın" yönlendirmesi | ✅ 10.12 web |
+| 10 | Müşteri | Keşif talebi oluştur (fotoğraf + açıklama) | "Talebiniz alındı", İşlerim > Aktif'te görünür | ✅ 10.12 web |
+| 11 | Müşteri | "Sorunu tarif edin" ile kategori öner | Öneri listesi gelir, öneriye basınca talep formu açılır | ✅ 10.12 web — akü/marş → Elektrik ve Elektronik |
+| 12 | Müşteri | Profilde ad ve bildirim tercihini değiştir | "Kaydedildi", yeniden açınca kalıcı | ✅ 10.12 web (ilk koşuda ❌, düzeltildi) |
+| 13 | Müşteri | Marinalarda "Bana yakın" dene | Yakından uzağa sıralı, km görünür | ✅ 10.12 web — Tuzla'dan Viaport 1 km |
+| 14 | Usta | Usta hesabıyla giriş | Usta akışı (İşlerim) açılır | ✅ 10.12 web |
+| 15 | Usta | Atanan işi kabul et | İş "kabul bekliyor" etiketinden çıkar | ✅ 10.12 web |
+| 16 | Usta | Keşif sonrası fiyat teklifi ver (fotoğraflı) | Durum "Teklif verildi", müşteride teklif görünür | ✅ 10.12 web — 15.000 + KDV = ₺18.000 |
+| 17 | Müşteri | Gelen teklifi reddet (neden yaz) | Durum "İptal edildi", neden süreçte görünür | ✅ 10.12 web |
+| 18 | Müşteri | Teklifi onayla | Durum "Onaylandı" | ✅ 10.12 web (ödemesiz onay) |
+| 19 | Usta | Onaylı işi başlat, ilerleme notu + fotoğraf ekle | Müşteride 5 saniye içinde süreçte görünür | ✅ 10.12 web — 5 sn içinde, sayfa yenilemeden |
+| 20 | Usta | İşi tamamla (servis raporu ile) | Durum "Tamamlandı", müşteri geçmişte görür | ✅ 10.12 web |
+| 21 | İkisi | Bildirim kutusu ve zil rozeti | Yeni gelişmede rozet artar, okununca azalır | ✅ 10.12 web — rozet arttı, okununca azaldı |
+| 22 | Müşteri | Hizmet listesini internet kapalıyken aç | "Yüklenemedi" ve "Tekrar dene" | ✅ 10.12 web — Türkçe bağlantı mesajı + Tekrar dene |
+
+### Koşum sırasında bulunan ve düzeltilen hatalar (10.12.2026)
+
+| Senaryo | Hata | Düzeltme |
+|---|---|---|
+| 8 | Tekne düzenlenip geri dönülünce karne ve talep formu eski bilgiyi gösteriyordu (telefonda da) | Ekrana dönülünce veri yenileniyor (`useOdaktaYenile`) |
+| 12 | Web'de profil adı kaydedilmiyordu (`onEndEditing` tarayıcıda tetiklenmiyor) | Alandan çıkınca kaydetme `onBlur` ile yapılıyor |
+| 19 | Müşteri, ustanın notunu ancak ekranı aşağı çekip yenileyince görüyordu | İş sürerken detay 5 sn'de bir sessizce yenileniyor |
+| Web | Tarayıcıda sayfa yenilenince her seferinde ana sayfaya dönülüyordu | Web çıktısı tek sayfa uygulama (`single`), oturum yüklenene kadar yönlendirme bekliyor |
+| Web | Onay pencereleri (silme, talep alındı) tarayıcıda hiç açılmıyordu | `Uyari` yardımcısı: telefonda Alert, web'de tarayıcı pencereleri |
 
 ## Kullanılabilirlik testi (SUS)
 

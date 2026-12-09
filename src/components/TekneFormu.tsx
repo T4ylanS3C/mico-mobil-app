@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { Dugme } from "@/components/Dugme";
 import { Ekran } from "@/components/Ekran";
 import { FotografEkle } from "@/components/FotografEkle";
@@ -12,6 +12,7 @@ import type { YuklenenFoto } from "@/lib/api/dosyalar";
 import { tekneGuncelle, tekneOlustur, tekneSil } from "@/lib/api/tekneler";
 import type { Tekne, TekneGirdisi } from "@/lib/api/tipler";
 import { bosluk, renk } from "@/theme";
+import { Uyari } from "@/lib/uyari";
 
 // "12,5" ya da "12.5" → 12.5; boşsa null; sayı değilse NaN.
 const sayi = (s: string) => (s.trim() === "" ? null : Number(s.trim().replace(",", ".")));
@@ -77,7 +78,7 @@ export function TekneFormu({ baslangic }: { baslangic?: Tekne }) {
 
   const sil = () => {
     if (!baslangic) return;
-    Alert.alert("Tekneyi sil", `${baslangic.name} silinsin mi? Bu işlem geri alınamaz.`, [
+    Uyari.alert("Tekneyi sil", `${baslangic.name} silinsin mi? Bu işlem geri alınamaz.`, [
       { text: "Vazgeç", style: "cancel" },
       {
         text: "Sil",

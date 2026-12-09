@@ -15,6 +15,10 @@ belgelere geç. Bu belge diğerlerini tekrar etmez, yalnızca yol gösterir.
     yükleme, kategori önerisi ve abonelik planları da çalışıyor.
   - Mobil: 39 birim testi geçiyor, `tsc` temiz. Backend: `npm run test:akis` ile 86 kontrollük uçtan uca test.
   - Yönetici işlemleri (usta atama, randevu onayı) tarayıcıdan: `http://BACKEND_ADRESI:3000/panel`.
+  - Uygulama üç yoldan açılır: bilgisayarda tarayıcı (`npx expo start --web` → localhost:8081), telefonda Expo Go,
+    Android emülatörü. Gerçek simgeli APK için `eas build -p android --profile preview`.
+    Ayrıntılar: [EKIP_KURULUM_REHBERI.md → Uygulamayı açmanın üç yolu](EKIP_KURULUM_REHBERI.md#uygulamayı-açmanın-üç-yolu).
+  - [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md)'deki 22 senaryo web'de otomatik koşturuldu: 22/22 geçti.
 
 ## 2. 15 dakikada kurulum
 
@@ -87,7 +91,7 @@ Dağılım [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)'deki sorumluluk alanlarına g�
 - [ ] Kullanıcı testi (SUS) organizasyonu: katılımcı bulma ve anket.
 
 ### Yağız Sarıca (API entegrasyonu, test)
-- [ ] [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md)'deki 22 senaryoyu koştur, sonuçları kaydet.
+- [x] [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md)'deki 22 senaryoyu koştur, sonuçları kaydet (web'de otomatik, 22/22; cihaza özgü adımlar telefonda tekrar denenmeli).
 - [ ] SUS sonuçlarını hesapla, tez taslağındaki `[…]` yerlerini doldur.
 - [ ] Kart ödemesi: kapsam kararı bekliyor. Teklif onayı ödemesiz olarak çalışıyor.
 - [ ] Google ile giriş (OAuth istemci kimliği gerekir).
@@ -103,7 +107,9 @@ Dağılım [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)'deki sorumluluk alanlarına g�
 - **Kart ödemesi:** Yok (`cardPaymentsEnabled: false`). Teklif onayı ödemesiz yapılıyor.
 - **Keşif bedeli 0:** Canlıda keşif ücretsiz, ekranda "Ücretsiz" yazıyor. Sunum için demo fiyat bayrağı var.
 - **Türkçe karakterli arama:** Canlı API'de sonuç vermediği için arama cihazda yapılıyor.
-- **Web'de açınca:** Harita, Keychain ve konum telefondaki gibi çalışmaz. Asıl test her zaman telefonda.
+- **Web sürümü:** Tam çalışır. Farklar: harita OpenStreetMap ile çizilir (internet gerekir), giriş bilgisi sekme
+  kapanınca silinir, onay pencereleri tarayıcının kendi pencereleridir. Kamera ve gerçek konum için telefonda deneyin.
+- **Expo Go simgesi:** Expo Go her projeyi kendi simgesiyle açar. Uygulamanın simgesi APK'da görünür.
 - **Önizleme modu:** Giriş ekranındaki "çevrimdışı önizleme" sunucuya bağlanmaz. Bu modda takvim ve işler yüklenmez.
 - **E-posta bildirimi:** Profilde "E-posta ile bilgilendir" ve "Takvim ile bilgilendir" tercihleri kaydediliyor, ama backend
   henüz e-posta göndermiyor.

@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import type { YuklenenFoto } from "@/lib/api/dosyalar";
 import {
   atamayiKabulEt,
@@ -16,6 +16,7 @@ import { Dugme } from "./Dugme";
 import { FotografEkle } from "./FotografEkle";
 import { MetinGirdisi } from "./MetinGirdisi";
 import { TercihSatiri } from "./TercihSatiri";
+import { Uyari } from "@/lib/uyari";
 
 type Panel = null | "reddet" | "teklif" | "gunluk" | "tamamla";
 
@@ -90,7 +91,7 @@ export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: (
       .split("\n")
       .map((p) => p.trim())
       .filter(Boolean);
-    Alert.alert("İşi tamamla", "İş tamamlandı olarak işaretlensin mi? Müşteriye bildirim gider.", [
+    Uyari.alert("İşi tamamla", "İş tamamlandı olarak işaretlensin mi? Müşteriye bildirim gider.", [
       { text: "Vazgeç", style: "cancel" },
       {
         text: "Tamamla",
@@ -131,7 +132,7 @@ export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: (
                       setYukleniyor(true);
                       try {
                         await atamayiReddet(talep.id, neden.trim());
-                        Alert.alert("Atama reddedildi", "Operasyon ekibine iletildi.");
+                        Uyari.alert("Atama reddedildi", "Operasyon ekibine iletildi.");
                         router.back();
                       } catch (e) {
                         setHata(e instanceof Error ? e.message : "İşlem yapılamadı.");

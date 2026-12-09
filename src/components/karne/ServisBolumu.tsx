@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Dugme } from "@/components/Dugme";
 import { MetinGirdisi } from "@/components/MetinGirdisi";
 import { TarihGirdisi } from "@/components/TarihGirdisi";
@@ -8,6 +8,7 @@ import { paraYaz } from "@/lib/metin";
 import { gunKodu, gunYaz } from "@/lib/tarih";
 import { useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
+import { Uyari } from "@/lib/uyari";
 
 const sayi = (s: string) => (s.trim() === "" ? null : Number(s.trim().replace(",", ".")));
 const metin = (s: string) => (s.trim() === "" ? null : s.trim());
@@ -64,7 +65,7 @@ export function ServisBolumu({ tekneId }: { tekneId: string }) {
   };
 
   const sil = (id: string, ad: string) =>
-    Alert.alert("Kaydı sil", `“${ad}” silinsin mi?`, [
+    Uyari.alert("Kaydı sil", `“${ad}” silinsin mi?`, [
       { text: "Vazgeç", style: "cancel" },
       {
         text: "Sil",
@@ -72,7 +73,7 @@ export function ServisBolumu({ tekneId }: { tekneId: string }) {
         onPress: () =>
           servisKaydiSil(tekneId, id)
             .then(kayitlar.yenile)
-            .catch((e: unknown) => Alert.alert("Silinemedi", e instanceof Error ? e.message : "Tekrar deneyin.")),
+            .catch((e: unknown) => Uyari.alert("Silinemedi", e instanceof Error ? e.message : "Tekrar deneyin.")),
       },
     ]);
 

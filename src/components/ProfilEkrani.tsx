@@ -119,7 +119,7 @@ export function ProfilEkrani() {
             <TextInput
               value={ad}
               onChangeText={setAd}
-              onEndEditing={adiKaydet}
+              onBlur={adiKaydet}
               placeholder="Adınız ve soyadınız"
               placeholderTextColor={renk.metinSoluk}
               autoCorrect={false}

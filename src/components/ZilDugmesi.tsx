@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useOturum } from "@/context/OturumContext";
 import { okunmamisSayisi } from "@/lib/api/hesap";
-import { useVeri } from "@/lib/useVeri";
+import { useAralikliYenile, useVeri } from "@/lib/useVeri";
 import { renk } from "@/theme";
 
 // Bildirim zili: okunmamış sayısını rozet olarak gösterir, basınca bildirim kutusunu açar.
@@ -24,6 +24,9 @@ export function ZilDugmesi({ simgeRengi = renk.vurgu }: { simgeRengi?: string })
       yenile();
     }, [yenile]),
   );
+
+  // Ekran açık dururken yeni bildirimler de rozete yansısın.
+  useAralikliYenile(sayi.sessizYenile, 30_000, gercekOturum);
 
   const adet = sayi.veri ?? 0;
   return (

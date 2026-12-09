@@ -9,7 +9,7 @@ import { MetinGirdisi } from "@/components/MetinGirdisi";
 import { RandevuDegisikligi } from "@/components/RandevuDegisikligi";
 import { VeriDurumu } from "@/components/VeriDurumu";
 import { talebiGeriCek, talepGetir, teklifiOnayla, teklifiReddet } from "@/lib/api/talepler";
-import { useVeri } from "@/lib/useVeri";
+import { useAralikliYenile, useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
 
 // Müşteri iş detayı (GET /api/requests/{id}): ortak özet + teklif geldiğinde onaylama veya reddetme.
@@ -19,6 +19,8 @@ export default function IsDetayi() {
   const getir = useCallback(() => talepGetir(id), [id]);
   const is = useVeri(getir);
   const t = is.veri;
+  // İş sürerken ustanın notları, teklif ve durum değişiklikleri 5 sn içinde ekrana gelir.
+  useAralikliYenile(is.sessizYenile, 5000, !!t && ["Requested", "Quoted", "Approved", "Started"].includes(t.status));
 
   const [redAcik, setRedAcik] = useState(false);
   const [neden, setNeden] = useState("");

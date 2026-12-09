@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Dugme } from "@/components/Dugme";
 import { KategoriCipleri } from "@/components/KategoriCipleri";
 import { MetinGirdisi } from "@/components/MetinGirdisi";
@@ -11,6 +11,7 @@ import { paraYaz } from "@/lib/metin";
 import { gunKodu, gunYaz } from "@/lib/tarih";
 import { useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
+import { Uyari } from "@/lib/uyari";
 
 // Giderler: toplam ve kategori dökümü, son giderler, yeni gider ekleme (Miço Usta tahsilatları otomatik düşer).
 export function GiderBolumu({ tekneId }: { tekneId: string }) {
@@ -58,7 +59,7 @@ export function GiderBolumu({ tekneId }: { tekneId: string }) {
   };
 
   const sil = (id: string, ad: string) =>
-    Alert.alert("Gideri sil", `“${ad}” silinsin mi?`, [
+    Uyari.alert("Gideri sil", `“${ad}” silinsin mi?`, [
       { text: "Vazgeç", style: "cancel" },
       {
         text: "Sil",
@@ -66,7 +67,7 @@ export function GiderBolumu({ tekneId }: { tekneId: string }) {
         onPress: () =>
           giderSil(tekneId, id)
             .then(yenile)
-            .catch((e: unknown) => Alert.alert("Silinemedi", e instanceof Error ? e.message : "Tekrar deneyin.")),
+            .catch((e: unknown) => Uyari.alert("Silinemedi", e instanceof Error ? e.message : "Tekrar deneyin.")),
       },
     ]);
 

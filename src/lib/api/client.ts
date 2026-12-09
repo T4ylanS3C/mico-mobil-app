@@ -50,7 +50,9 @@ async function gonder(
       },
     });
   } catch (error) {
-    console.error("[Miço API] Bağlantı hatası:", adres, error);
+    // Kullanıcıya Türkçe mesaj gösteriliyor; burada yalnız geliştirici için not düşülür (console.error
+    // geliştirme modunda ekrana kırmızı hata kutusu çıkarır, gösterimde kafa karıştırır).
+    console.log("[Miço API] Bağlantı hatası:", adres, String(error));
     // "Network request failed" gibi İngilizce sistem mesajı yerine kullanıcının anlayacağı açıklama.
     const zamanAsimi = kesici.signal.aborted;
     throw new ApiHatasi(

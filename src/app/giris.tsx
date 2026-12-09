@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
+import { Image } from "expo-image";
 import { StyleSheet, Text, View } from "react-native";
 import { Dugme } from "@/components/Dugme";
 import { Ekran } from "@/components/Ekran";
@@ -50,6 +51,7 @@ export default function Giris() {
   return (
     <Ekran>
       <View style={styles.ust}>
+        <Image source={require("../../assets/images/icon.png")} style={styles.logo} accessibilityLabel="Miço Usta logosu" />
         <Text style={styles.marka}>Miço Usta</Text>
         <Text style={yazi.soluk}>Telefon numaranızla giriş yapın. Size SMS ile tek kullanımlık bir kod göndereceğiz.</Text>
       </View>
@@ -87,6 +89,7 @@ export default function Giris() {
 
 const styles = StyleSheet.create({
   ust: { gap: bosluk.sm, marginTop: bosluk.xxl },
+  logo: { width: 72, height: 72, borderRadius: 18 },
   marka: { fontSize: 34, fontWeight: "800", color: renk.metin },
   hata: { color: renk.hata, fontWeight: "600" },
   bag: { color: renk.birincil, fontWeight: "700", textDecorationLine: "underline" },

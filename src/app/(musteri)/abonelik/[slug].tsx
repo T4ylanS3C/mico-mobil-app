@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Ekran } from "@/components/Ekran";
 import { GeriBasligi } from "@/components/GeriBasligi";
 import { VeriDurumu } from "@/components/VeriDurumu";
@@ -9,6 +9,7 @@ import { paketDetayiGetir } from "@/lib/api/katalog";
 import { donemYaz, faturaDonemiYaz } from "@/lib/metin";
 import { useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
+import { Uyari } from "@/lib/uyari";
 
 // Paket detayı: özellikler, kategori bazlı yıllık haklar (GET /api/subscription-plans/{slug}).
 export default function PaketDetayi() {
@@ -65,7 +66,7 @@ export default function PaketDetayi() {
             style={[styles.dugme, !p.canApplyOnline && styles.pasif]}
             disabled={!p.canApplyOnline}
             onPress={() =>
-              Alert.alert("Yakında", "Paket başvurusu için giriş ve tekne ekleme adımları tamamlanınca bu düğme çalışacak.")
+              Uyari.alert("Yakında", "Paket başvurusu için giriş ve tekne ekleme adımları tamamlanınca bu düğme çalışacak.")
             }
           >
             <Text style={styles.dugmeYazi}>{p.canApplyOnline ? "Başvur" : "Başvuru için bizimle iletişime geçin"}</Text>

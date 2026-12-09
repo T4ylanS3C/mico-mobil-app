@@ -1,11 +1,11 @@
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import MapView, { Marker } from "react-native-maps";
 import { Dugme } from "@/components/Dugme";
 import { Ekran } from "@/components/Ekran";
 import { GeriBasligi } from "@/components/GeriBasligi";
 import { KategoriCipleri } from "@/components/KategoriCipleri";
+import { MarinaHaritasi } from "@/components/MarinaHaritasi";
 import { MarinaKarti } from "@/components/MarinaKarti";
 import { VeriDurumu } from "@/components/VeriDurumu";
 import { marinalariGetir } from "@/lib/api/marinalar";
@@ -23,7 +23,6 @@ export default function Marinalar() {
 
   const [gorunum, setGorunum] = useState<string>("liste");
   const [sehir, setSehir] = useState<string | null>(null);
-  const harita = useRef<MapView>(null);
 
   const [konum, setKonum] = useState<Nokta | null>(null);
   const [konumHata, setKonumHata] = useState<string | null>(null);
@@ -104,31 +103,6 @@ export default function Marinalar() {
     }
   };
 
-  // Filtre değişince haritayı görünen marinalara odakla.
-  useEffect(() => {
-    if (gorunum !== "harita" || konumlular.length === 0) return;
-
-    const zamanlayici = setTimeout(() => {
-      harita.current?.fitToCoordinates(
-        konumlular.map((m) => ({
-          latitude: m.latitude as number,
-          longitude: m.longitude as number,
-        })),
-        {
-          edgePadding: {
-            top: 60,
-            right: 60,
-            bottom: 60,
-            left: 60,
-          },
-          animated: true,
-        },
-      );
-    }, 300);
-
-    return () => clearTimeout(zamanlayici);
-  }, [gorunum, konumlular]);
-
   return (
     <Ekran>
       <GeriBasligi baslik="Marinalar ve Çekek Yerleri" />
@@ -183,33 +157,7 @@ export default function Marinalar() {
           ) : null}
 
           {gorunum === "harita" ? (
-            <View style={styles.haritaKutusu}>
-              <MapView
-                ref={harita}
-                style={styles.harita}
-                initialRegion={{
-                  latitude: 40.95,
-                  longitude: 29.1,
-                  latitudeDelta: 0.7,
-                  longitudeDelta: 0.9,
-                }}
-              >
-                {konumlular.map((m) => (
-                  <Marker
-                    key={m.id}
-                    coordinate={{
-                      latitude: m.latitude as number,
-                      longitude: m.longitude as number,
-                    }}
-                    title={m.name}
-                    description={[m.district, m.city]
-                      .filter(Boolean)
-                      .join(", ")}
-                    pinColor={renk.birincil}
-                  />
-                ))}
-              </MapView>
-            </View>
+            <MarinaHaritasi marinalar={konumlular} />
           ) : (
             <>
               <Text style={styles.baslik}>Marinalar</Text>
@@ -250,16 +198,6 @@ export default function Marinalar() {
 }
 
 const styles = StyleSheet.create({
-  haritaKutusu: {
-    height: 440,
-    borderRadius: yaricap.md,
-    overflow: "hidden",
-    borderWidth: 1,
-    borderColor: renk.kenarlik,
-  },
-  harita: {
-    flex: 1,
-  },
   baslik: {
     fontSize: 18,
     fontWeight: "700",

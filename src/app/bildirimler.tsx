@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BosDurum } from "@/components/BosDurum";
+import { OturumBekleniyor } from "@/components/OturumBekleniyor";
 import { GeriBasligi } from "@/components/GeriBasligi";
 import { VeriDurumu } from "@/components/VeriDurumu";
 import { useOturum } from "@/context/OturumContext";
@@ -14,7 +15,7 @@ import { bosluk, renk, yaricap, yazi } from "@/theme";
 
 // Bildirim kutusu (GET /api/notifications). Müşteri ve usta akışından zil ile açılır.
 export default function Bildirimler() {
-  const { kullanici } = useOturum();
+  const { hazir, kullanici } = useOturum();
   const router = useRouter();
   const onizleme = kullanici?.id === "onizleme";
 
@@ -29,6 +30,7 @@ export default function Bildirimler() {
     if (sunucu.veri) setListe(sunucu.veri);
   }, [sunucu.veri]);
 
+  if (!hazir) return <OturumBekleniyor />;
   if (!kullanici) return <Redirect href="/" />;
 
   const okunmamis = liste.filter((b) => !b.readAt).length;

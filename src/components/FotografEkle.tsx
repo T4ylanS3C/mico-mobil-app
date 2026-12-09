@@ -1,9 +1,10 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { useState } from "react";
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { fotografSec, fotografYukle, type FotoAmaci, type YuklenenFoto } from "@/lib/api/dosyalar";
 import { bosluk, renk, yaricap } from "@/theme";
+import { Uyari } from "@/lib/uyari";
 
 type Props = {
   amac: FotoAmaci;
@@ -34,7 +35,7 @@ export function FotografEkle({ amac, fotolar, degisti, etiket = "Fotoğraf", enF
   };
 
   const sor = () =>
-    Alert.alert(etiket, "Fotoğrafı nereden ekleyelim?", [
+    Uyari.alert(etiket, "Fotoğrafı nereden ekleyelim?", [
       { text: "Kamera", onPress: () => void ekle("kamera") },
       { text: "Galeri", onPress: () => void ekle("galeri") },
       { text: "Vazgeç", style: "cancel" },

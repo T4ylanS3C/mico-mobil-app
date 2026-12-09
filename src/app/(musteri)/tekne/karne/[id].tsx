@@ -9,7 +9,7 @@ import { MotorSaatiBolumu } from "@/components/karne/MotorSaatiBolumu";
 import { ServisBolumu } from "@/components/karne/ServisBolumu";
 import { VeriDurumu } from "@/components/VeriDurumu";
 import { tekneGetir } from "@/lib/api/tekneler";
-import { useVeri } from "@/lib/useVeri";
+import { useOdaktaYenile, useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
 
 // Tekne karnesi: tekne özeti, motor saati, servis geçmişi ve giderler.
@@ -18,6 +18,7 @@ export default function TekneKarnesi() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const getir = useCallback(() => tekneGetir(id), [id]);
   const tekne = useVeri(getir);
+  useOdaktaYenile(tekne.yenile); // düzenleme / tekne ekleme ekranından dönünce güncel veri
   const t = tekne.veri;
 
   return (

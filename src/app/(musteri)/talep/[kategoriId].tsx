@@ -12,12 +12,13 @@ import { talepOlustur } from "@/lib/api/talepler";
 import { tekneleriGetir } from "@/lib/api/tekneler";
 import { gunKodu } from "@/lib/tarih";
 import { useKesifBedeli } from "@/lib/useKesifBedeli";
-import { useVeri } from "@/lib/useVeri";
+import { useOdaktaYenile, useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Uyari } from "@/lib/uyari";
 
 // Keşif talebi: tekne, marina, randevu günü ve açıklama.
 export default function TalepFormu() {
@@ -28,6 +29,7 @@ export default function TalepFormu() {
   }>();
 
   const tekneler = useVeri(tekneleriGetir);
+  useOdaktaYenile(tekneler.yenile); // düzenleme / tekne ekleme ekranından dönünce güncel veri
   const { gercek: gercekBedel } = useKesifBedeli();
 
   const yarin = new Date();
@@ -82,7 +84,7 @@ export default function TalepFormu() {
         attachmentAssetIds: fotolar.map((f) => f.assetId),
       });
 
-      Alert.alert(
+      Uyari.alert(
         "Talebiniz alındı",
         "Usta ataması yapıldığında bildirim alacaksınız. Talebi İşlerim'den takip edebilirsiniz.",
         [
