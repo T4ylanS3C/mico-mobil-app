@@ -6,12 +6,15 @@ belgelere geç. Bu belge diğerlerini tekrar etmez, yalnızca yol gösterir.
 ## 1. Proje ne, nerede duruyor?
 
 - **Ne:** micousta.com'daki tekne bakım ve teknik servis hizmetinin mobil uygulaması. React Native + Expo (SDK 58), TypeScript.
-- **Backend:** Yazmıyoruz. Uygulama mevcut canlı Miço Usta API'sine bağlanıyor (.NET 10 + PostgreSQL, Google Cloud Run,
-  europe-west3). Kendi backend'imizi kurma fikri var ama danışmana sorulana kadar **beklemede**.
-- **Durum (25.11.2026):**
-  - Müşteri ve usta akışlarının ekranları canlı API'ye bağlı.
-  - 37 birim testi geçiyor, tip kontrolü (`tsc`) temiz.
-  - Hazır olan / olmayan özelliklerin tablosu: [README.md → Özellikler](README.md#özellikler).
+- **Backend:** Danışman yönlendirmesiyle **kendi backend'imize** geçildi: Node.js + Express + TypeScript + PostgreSQL,
+  ayrı depo [mico-usta-backend](https://github.com/Merve3e/mico-usta-backend). Kurulum, uçlar ve yönetici paneli için
+  o deponun `README.md` dosyasına bakın. Canlı Miço Usta API'si (.NET) artık yalnızca karşılaştırma için.
+- **Durum (10.12.2026):**
+  - Müşteri, usta ve operasyon (yönetici) akışları kendi backend'imizde uçtan uca çalışıyor: talep → usta ataması →
+    teklif → onay → iş günlüğü → tamamlama → tekne karnesi. Takvim, randevu değişikliği, bildirimler, fotoğraf
+    yükleme, kategori önerisi ve abonelik planları da çalışıyor.
+  - Mobil: 39 birim testi geçiyor, `tsc` temiz. Backend: `npm run test:akis` ile 86 kontrollük uçtan uca test.
+  - Yönetici işlemleri (usta atama, randevu onayı) tarayıcıdan: `http://BACKEND_ADRESI:3000/panel`.
 
 ## 2. 15 dakikada kurulum
 
@@ -33,7 +36,8 @@ belgelere geç. Bu belge diğerlerini tekrar etmez, yalnızca yol gösterir.
 - npm bağımlılık çakışmasında `-- --legacy-peer-deps` ekle.
 - JSON dosyalarını PowerShell `Set-Content` ile yazma. BOM ekliyor ve Expo'yu bozuyor.
 
-**`.env`:** Depoda yok, `.env.example` var. API adresi örnek dosyada hazır. Demo fiyat bayrağı
+**`.env`:** Depoda yok, `.env.example` var. `EXPO_PUBLIC_API_URL` backend'in adresidir: backend kendi
+bilgisayarında çalışıyorsa `http://YEREL_IP:3000` (Windows'ta `ipconfig` → IPv4), sunucudaysa sunucunun adresi. Demo fiyat bayrağı
 (`EXPO_PUBLIC_DEMO_KESIF_BEDELI`) yalnız sunumlarda açılır, yayın sürümünde boş kalır.
 
 ## 3. Kod haritası
@@ -58,9 +62,8 @@ Yeni bir ekran eklerken:
 
 - **Dal ve PR:** Her iş için dal aç (`feature/…`, `bugfix/…`, `chore/…`), PR ile `main`'e birleştir. `main`'e doğrudan push yok.
 - **Ortak dosyalar:** `src/lib/api/` ve `src/theme/` değişiklikleri Yağız'la konuşularak yapılır.
-- **Canlı veri gerçektir:** Uygulamada oluşturduğun tekne, talep ve profil kayıtları canlı veritabanına yazılır.
-  - Deneme kayıtlarına "TEST" adını ver ve işin bitince sil.
-  - Gerçek müşteri ve usta verilerine dokunma.
+- **Test verisi:** Deneme kayıtlarına "TEST" adını ver. Test hesapları: `+905000000001` müşteri, `+905000000002` usta,
+  `+905000000003` yönetici (backend `sql/03_ornek_veri.sql`).
 - **Gizli bilgi paylaşma:** `.env`, SMS kodu ve token'lar commit'e, ekran görüntüsüne ya da gruba konmaz.
 - **Commit:** Commit mesajı Türkçe ve kısa olur (`feat: …`, `fix: …`, `docs: …`). Push'tan önce `npm test` ve `tsc` çalıştırılır.
 - **Referans backend deposu** (`MicoUsta/micousta`) yalnız okunur. Ona push yapılmaz, çünkü her push canlıya otomatik deploy tetikler.
@@ -70,15 +73,15 @@ Yeni bir ekran eklerken:
 Dağılım [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)'deki sorumluluk alanlarına göre yapıldı. Ekip içinde değiştirilebilir.
 
 ### Taylan Polat Bulut (mobil arayüz)
-- [ ] Usta akışını canlıda uçtan uca dene: atama kabul → teklif → başlat → fotoğraflı günlük → tamamla. Bunun için bir test
+- [x] ~~Usta akışını canlıda uçtan uca dene~~ (kendi backend'de yapıldı; telefonda yeniden denenmeli): atama kabul → teklif → başlat → fotoğraflı günlük → tamamla. Bunun için bir test
       ustası hesabı ve atanmış iş gerekir. Hatalar için issue aç veya düzelt.
-- [ ] Uygulama simgesi ve açılış ekranı (`app.json`, `assets/`).
+- [x] Uygulama simgesi ve açılış ekranı (öneri: antrasit zemin, turkuaz çapa; gerçek logo gelirse değiştirilir).
 - [ ] Ekranları Figma prototipiyle karşılaştırıp görsel farkları düzelt (Fatma ile birlikte).
-- [ ] Boş durum ve hata metinlerini gözden geçir.
+- [x] Boş durum ve hata metinlerini gözden geçir (bağlantı hataları artık Türkçe, istekler 20 sn'de zaman aşımına uğrar).
 
 ### Fatma Merve Şengün (tasarım, bildirim, ödeme, doküman)
 - [ ] Figma prototipinin linkini ve ekran görüntülerini depoya ekle (`docs/tasarim/`).
-- [ ] KVKK / aydınlatma metni, ardından uygulamada profil altında gösterilmesi.
+- [ ] KVKK / aydınlatma metni: **taslak ve ekran hazır** (`src/lib/kvkk.ts`, Profil → KVKK, giriş ekranında bağlantı). Köşeli parantezli şirket bilgileri doldurulup hukukçuya onaylatılmalı.
 - [ ] Ödeme ekranlarının tasarımı. Backend'de kart ödemesi şu an kapalı, o yüzden önce tasarım hazırlanır.
 - [ ] Tez raporunun kendi bölümleri ve kaynakça. Yağız'ın bölümleri [docs/TEZ_TASLAGI.md](docs/TEZ_TASLAGI.md)'de.
 - [ ] Kullanıcı testi (SUS) organizasyonu: katılımcı bulma ve anket.
@@ -86,9 +89,9 @@ Dağılım [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)'deki sorumluluk alanlarına g�
 ### Yağız Sarıca (API entegrasyonu, test)
 - [ ] [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md)'deki 22 senaryoyu koştur, sonuçları kaydet.
 - [ ] SUS sonuçlarını hesapla, tez taslağındaki `[…]` yerlerini doldur.
-- [ ] Kart ödemesi ve teklif onayı: backend açınca entegrasyon.
+- [ ] Kart ödemesi: kapsam kararı bekliyor. Teklif onayı ödemesiz olarak çalışıyor.
 - [ ] Google ile giriş (OAuth istemci kimliği gerekir).
-- [ ] Kendi backend kararı: danışmana sorulacak.
+- [x] Kendi backend kararı: verildi, Node.js + PostgreSQL backend kuruldu.
 
 ### İsteğe bağlı geliştirmeler
 - Servis raporu için yapay zekâ taslağı ve sesli not (usta tarafı).
@@ -97,11 +100,15 @@ Dağılım [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)'deki sorumluluk alanlarına g�
 
 ## 6. Bilinen sorunlar ve sınırlar
 
-- **Kart ödemesi / teklif onayı:** Backend'de kart ödemeleri kapalı (`cardPaymentsEnabled: false`), mobilde tamamlanamıyor.
+- **Kart ödemesi:** Yok (`cardPaymentsEnabled: false`). Teklif onayı ödemesiz yapılıyor.
 - **Keşif bedeli 0:** Canlıda keşif ücretsiz, ekranda "Ücretsiz" yazıyor. Sunum için demo fiyat bayrağı var.
 - **Türkçe karakterli arama:** Canlı API'de sonuç vermediği için arama cihazda yapılıyor.
 - **Web'de açınca:** Harita, Keychain ve konum telefondaki gibi çalışmaz. Asıl test her zaman telefonda.
-- **Önizleme modu:** Giriş ekranındaki "çevrimdışı önizleme" canlıya bağlanmaz. Bu modda takvim ve işler yüklenmez.
+- **Önizleme modu:** Giriş ekranındaki "çevrimdışı önizleme" sunucuya bağlanmaz. Bu modda takvim ve işler yüklenmez.
+- **E-posta bildirimi:** Profilde "E-posta ile bilgilendir" ve "Takvim ile bilgilendir" tercihleri kaydediliyor, ama backend
+  henüz e-posta göndermiyor.
+- **Backend tek bilgisayarda:** Sunucuya taşınana kadar Merve'nin bilgisayarı açık ve aynı ağda olmalı
+  (bkz. backend `docs/SUNUCUYA_TASIMA.md`).
 - **Yok:** push bildirim, canlı mesajlaşma, Google girişi.
 
 ## 7. Belgeler

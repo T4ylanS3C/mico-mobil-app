@@ -4,7 +4,10 @@
 Ekip: Taylan Polat Bulut · Yağız Sarıca · Fatma Merve Şengün
 
 Temel: Ön sunum v7'deki dağılım (slayt 10) korunur, mevcut backend gerçeğine göre netleştirilir.
-Backend hazırdır ve değiştirilmez; mobil uygulama onu kullanır.
+
+> **Güncelleme (10.12.2026):** Danışman yönlendirmesiyle canlı .NET API yerine projeye özel bir backend yazıldı
+> (Node.js + Express + PostgreSQL, depo: `mico-usta-backend`). Aşağıda "backend hazırdır" denen yerler bu tarihten
+> önceki durumu anlatır. Sunumdaki "Node.js REST API" ifadesi artık gerçek durumla örtüşüyor.
 
 ## Kişi bazlı sorumluluk
 
@@ -45,8 +48,9 @@ Backend hazırdır ve değiştirilmez; mobil uygulama onu kullanır.
 - Her sprint sonunda kısa demo ve görev tahtası güncellemesi.
 
 ## Sunum ile gerçek durum arasında netleşmesi gerekenler
-- Sunum "Node.js REST API" diyor; mevcut backend **.NET (ASP.NET Core) + PostgreSQL**.
+- ~~Sunum "Node.js REST API" diyor; mevcut backend **.NET (ASP.NET Core) + PostgreSQL**.~~ Çözüldü: kendi Node.js backend'imiz kuruldu.
 - Sunum **5 rol** (Tekne Sahibi, Usta, OPS, CRM, Admin) diyor; backend'de **3 rol** var (Customer, Technician, Admin). OPS ve CRM mobilde kapsam dışı olabilir.
 - Yağız'ın slayttaki "API, veritabanı" işi, backend hazır olduğu için "API entegrasyonu" olarak yorumlandı.
-- "Expo Push" ve "AI Tanı Asistanı" için backend'de tam karşılık yok (cihaz jetonu ucu yok, ses→metin var).
+- "Expo Push" için backend'de karşılık yok (cihaz jetonu ucu yok). "AI asistanı": kategori önerisi kendi backend'de var
+  (anahtar kelime eşleştirmesi, isteğe bağlı Claude), sesli not ve servis raporu taslağı yok.
 - Canlı mesajlaşma sunumda yok, brifte vardı; kapsam kararı bekliyor.

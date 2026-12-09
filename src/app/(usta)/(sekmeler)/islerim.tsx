@@ -48,7 +48,7 @@ export default function UstaIslerim() {
         <BosDurum
           simge="anchor"
           baslik={kapsam === "Active" ? "Aktif işiniz yok" : "Geçmiş işiniz yok"}
-          aciklama="Size bir iş atandığında burada görünecek."
+          aciklama={kapsam === "Active" ? "Size bir iş atandığında burada görünecek." : "Tamamladığınız işler burada listelenir."}
         />
       ) : (
         liste.map((t) => (

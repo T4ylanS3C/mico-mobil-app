@@ -14,6 +14,19 @@ export class ApiHatasi extends Error {
   }
 }
 
+// İstek bu süreden uzun sürerse kesilir; aksi hâlde yanlış adres veya kapalı sunucuda ekran dakikalarca bekler.
+const ZAMAN_ASIMI_MS = 20_000;
+
+// Sunucu düzgün bir hata mesajı göndermediğinde HTTP durumuna göre anlaşılır Türkçe mesaj.
+export function durumMesaji(durum: number): string {
+  if (durum === 401) return "Oturumunuzun süresi doldu, lütfen tekrar giriş yapın.";
+  if (durum === 403) return "Bu işlem için yetkiniz yok.";
+  if (durum === 404) return "İstenen kayıt veya özellik sunucuda bulunamadı.";
+  if (durum === 429) return "Çok fazla istek gönderildi, biraz bekleyip tekrar deneyin.";
+  if (durum >= 500) return "Sunucuda bir sorun oluştu, biraz sonra tekrar deneyin.";
+  return "Beklenmeyen bir hata oluştu.";
+}
+
 async function gonder(
   yol: string,
   secenekler: RequestInit,
@@ -23,9 +36,13 @@ async function gonder(
 
   console.log("[Miço API] İstek adresi:", adres);
 
+  const kesici = new AbortController();
+  const zamanlayici = setTimeout(() => kesici.abort(), ZAMAN_ASIMI_MS);
+
   try {
     return await fetch(adres, {
       ...secenekler,
+      signal: secenekler.signal ?? kesici.signal,
       headers: {
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -34,7 +51,16 @@ async function gonder(
     });
   } catch (error) {
     console.error("[Miço API] Bağlantı hatası:", adres, error);
-    throw error;
+    // "Network request failed" gibi İngilizce sistem mesajı yerine kullanıcının anlayacağı açıklama.
+    const zamanAsimi = kesici.signal.aborted;
+    throw new ApiHatasi(
+      zamanAsimi
+        ? "Sunucu yanıt vermedi. İnternet bağlantınızı kontrol edip tekrar deneyin."
+        : "Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edin; sorun sürerse uygulamanın sunucu adresi (EXPO_PUBLIC_API_URL) yanlış olabilir.",
+      0
+    );
+  } finally {
+    clearTimeout(zamanlayici);
   }
 }
 
@@ -44,7 +70,7 @@ export async function istek<T>(
   anonim = false
 ): Promise<T> {
   if (!API_URL) {
-    throw new ApiHatasi("API adresi ayarlanmadı.", 0);
+    throw new ApiHatasi("API adresi ayarlanmadı. .env dosyasına EXPO_PUBLIC_API_URL yazıp Expo'yu yeniden başlatın.", 0);
   }
 
   let token = anonim ? null : jetonYonetici.erisimOku();
@@ -68,7 +94,7 @@ export async function istek<T>(
 
   if (!yanit.ok || !govde?.success) {
     throw new ApiHatasi(
-      govde?.error?.message ?? "Beklenmeyen bir hata oluştu.",
+      govde?.error?.message ?? durumMesaji(yanit.status),
       yanit.status
     );
   }

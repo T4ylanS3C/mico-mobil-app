@@ -54,8 +54,8 @@ export async function fotografYukle(
 
   const adres = hedef.uploadUrl.startsWith("http") ? hedef.uploadUrl : `${API_URL}${hedef.uploadUrl}`;
   const govde = await (await fetch(kucuk.uri)).blob();
-  const yanit = await fetch(adres, { method: hedef.httpMethod, headers: hedef.requiredHeaders, body: govde });
-  if (!yanit.ok) throw new Error("Fotoğraf yüklenemedi, tekrar deneyin.");
+  const yanit = await fetch(adres, { method: hedef.httpMethod, headers: hedef.requiredHeaders, body: govde }).catch(() => null);
+  if (!yanit?.ok) throw new Error("Fotoğraf yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.");
 
   await istek(`/api/assets/${hedef.assetId}/confirm`, {
     method: "POST",

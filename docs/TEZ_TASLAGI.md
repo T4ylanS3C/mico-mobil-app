@@ -2,6 +2,12 @@
 
 > Taslaktır. `[…]` ile işaretli yerler henüz ölçülmemiş ya da ekipten alınacak bilgilerdir; doldurulmadan sonuç gibi
 > yazılmamalıdır. Üniversitenin tez şablonuna aktarılırken başlık numaraları ve biçim uyarlanır.
+>
+> **Güncelleme (10.12.2026):** Bu taslak, canlı .NET API'ye entegrasyon dönemine göre yazıldı. Proje sonradan kendi
+> Node.js + PostgreSQL backend'ine geçti. Şu bölümler artık güncel değil ve yeniden yazılmalı: **1.2 Kapsam**,
+> **2. Gereksinimler** tablosu (teklif onayı, bildirim ve yapay zekâ satırları artık çalışıyor), **3.1 Genel yapı**,
+> **4.5 Dosya yükleme** ve **6. Sorunlar** tablosundaki canlı veriye ilişkin satırlar. Backend'i anlatan yeni metin
+> taslağı: [TEZ_BACKEND_BOLUMU.md](TEZ_BACKEND_BOLUMU.md).
 
 ## 1. Giriş
 

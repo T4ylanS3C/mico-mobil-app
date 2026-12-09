@@ -50,7 +50,11 @@ export default function Islerim() {
           <BosDurum
             simge="anchor"
             baslik={kapsam === "Active" ? "Devam eden hizmetiniz yok" : "Geçmiş hizmetiniz yok"}
-            aciklama="Bir hizmet seçip keşif talebi oluşturduğunuzda burada görünecek."
+            aciklama={
+              kapsam === "Active"
+                ? "Bir hizmet seçip keşif talebi oluşturduğunuzda burada görünecek."
+                : "Tamamlanan ve iptal edilen hizmetleriniz burada listelenir."
+            }
           />
           <Dugme ikincil yazi="Hizmetlere göz at" basildi={() => router.push("/(musteri)/(sekmeler)/hizmetler")} />
         </>

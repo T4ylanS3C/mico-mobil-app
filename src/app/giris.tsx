@@ -65,6 +65,13 @@ export default function Giris() {
       />
       {hata ? <Text style={styles.hata}>{hata}</Text> : null}
       <Dugme yazi="Kod gönder" basildi={kodGonder} yukleniyor={yukleniyor} pasif={telefon.trim().length === 0} />
+      <Text style={yazi.soluk}>
+        Giriş yaparak kişisel verilerinizin{" "}
+        <Text style={styles.bag} onPress={() => router.push("/kvkk")} accessibilityRole="link">
+          aydınlatma metninde
+        </Text>{" "}
+        açıklandığı şekilde işleneceğini bilirsiniz.
+      </Text>
 
       {__DEV__ ? (
         <View style={styles.onizleme}>
@@ -82,6 +89,7 @@ const styles = StyleSheet.create({
   ust: { gap: bosluk.sm, marginTop: bosluk.xxl },
   marka: { fontSize: 34, fontWeight: "800", color: renk.metin },
   hata: { color: renk.hata, fontWeight: "600" },
+  bag: { color: renk.birincil, fontWeight: "700", textDecorationLine: "underline" },
   onizleme: { marginTop: bosluk.xl, gap: bosluk.sm, borderTopWidth: 1, borderTopColor: renk.kenarlik, paddingTop: bosluk.lg },
   onizlemeBaslik: { fontSize: 12, fontWeight: "700", letterSpacing: 1, color: renk.metinSoluk },
 });

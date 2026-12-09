@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Dugme } from "@/components/Dugme";
 import { Ekran } from "@/components/Ekran";
 import { EkranBasligi } from "@/components/EkranBasligi";
@@ -168,12 +168,29 @@ export function ProfilEkrani() {
         </>
       ) : null}
 
+      <Pressable style={styles.bagRow} onPress={() => router.push("/kvkk")} accessibilityRole="link">
+        <MaterialCommunityIcons name="shield-account-outline" size={22} color={renk.birincil} />
+        <Text style={[yazi.govde, styles.bagYazi]}>Kişisel verilerin işlenmesi (KVKK)</Text>
+        <MaterialCommunityIcons name="chevron-right" size={22} color={renk.metinSoluk} />
+      </Pressable>
+
       <Dugme ikincil yazi="Çıkış yap" basildi={cikis} />
     </Ekran>
   );
 }
 
 const styles = StyleSheet.create({
+  bagRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: bosluk.md,
+    backgroundColor: renk.kart,
+    borderRadius: yaricap.lg,
+    borderWidth: 1,
+    borderColor: renk.kenarlik,
+    padding: bosluk.lg,
+  },
+  bagYazi: { flex: 1, fontWeight: "600" },
   ust: {
     flexDirection: "row",
     alignItems: "center",

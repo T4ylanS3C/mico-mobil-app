@@ -35,7 +35,22 @@ describe("istek", () => {
   it("gövde okunamazsa genel hata mesajı verir", async () => {
     const { istek } = yukle();
     fetchMock.mockResolvedValueOnce({ ok: false, status: 500, json: async () => Promise.reject(new Error("json yok")) });
-    await expect(istek("/api/x")).rejects.toMatchObject({ message: "Beklenmeyen bir hata oluştu.", durum: 500 });
+    await expect(istek("/api/x")).rejects.toMatchObject({ message: "Sunucuda bir sorun oluştu, biraz sonra tekrar deneyin.", durum: 500 });
+  });
+
+  it("gövde okunamayan 404 için anlaşılır mesaj verir", async () => {
+    const { istek } = yukle();
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 404, json: async () => Promise.reject(new Error("html")) });
+    await expect(istek("/api/x")).rejects.toMatchObject({ message: "İstenen kayıt veya özellik sunucuda bulunamadı.", durum: 404 });
+  });
+
+  it("sunucuya ulaşılamazsa İngilizce sistem hatası yerine Türkçe mesaj verir", async () => {
+    const { istek, ApiHatasi } = yukle();
+    fetchMock.mockRejectedValueOnce(new TypeError("Network request failed"));
+    const hata = await istek("/api/x").catch((e: unknown) => e);
+    expect(hata).toBeInstanceOf(ApiHatasi);
+    expect((hata as Error).message).toMatch(/^Sunucuya bağlanılamadı/);
+    expect(hata).toMatchObject({ durum: 0 });
   });
 
   it("API adresi tanımlı değilse anlaşılır hata verir", async () => {
