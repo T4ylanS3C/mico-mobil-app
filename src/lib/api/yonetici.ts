@@ -1,5 +1,5 @@
 import { istek } from "./client";
-import type { RandevuIstegi, TalepDurumu, YoneticiPanel, YoneticiTalebi, YoneticiUsta } from "./tipler";
+import type { RandevuIstegi, TalepDurumu, YonetimHizmeti, YonetimPaketi, YonetimUstasi, YoneticiPanel, YoneticiTalebi, YoneticiUsta } from "./tipler";
 
 const govde = (b?: unknown) => ({ method: "POST", body: JSON.stringify(b ?? {}) });
 
@@ -23,3 +23,39 @@ export const randevuIstekleri = () => istek<RandevuIstegi[]>("/api/admin/appoint
 
 export const randevuKarari = (id: string, karar: "approve" | "reject", not?: string | null) =>
   istek<unknown>(`/api/admin/appointment-changes/${id}/${karar}`, govde({ note: not ?? null }));
+
+// --- Sistem yönetimi ---
+
+const json = (method: string, b: unknown) => ({ method, body: JSON.stringify(b) });
+
+export type HizmetGirdisi = { name: string; categoryId: string; description: string | null; basePrice: number | null; durationLabel: string | null; tags: string[] };
+export const yonetimHizmetleri = () => istek<YonetimHizmeti[]>("/api/admin/services");
+export const hizmetKaydet = (id: string | null, g: HizmetGirdisi) =>
+  istek<YonetimHizmeti>(id ? `/api/admin/services/${id}` : "/api/admin/services", json(id ? "PUT" : "POST", g));
+export const hizmetDurumu = (id: string, aktif: boolean) => istek<unknown>(`/api/admin/services/${id}/active`, json("POST", { isActive: aktif }));
+
+export type PaketGirdisi = {
+  name: string;
+  summary: string | null;
+  monthlyPrice: number;
+  priceNote: string | null;
+  allowances: { id: string; quantity: number; unitLabel: string; isUnlimited: boolean }[];
+};
+export const yonetimPaketleri = () => istek<YonetimPaketi[]>("/api/admin/plans");
+export const paketKaydet = (id: string, g: PaketGirdisi) => istek<YonetimPaketi>(`/api/admin/plans/${id}`, json("PUT", g));
+export const paketDurumu = (id: string, aktif: boolean) => istek<unknown>(`/api/admin/plans/${id}/active`, json("POST", { isActive: aktif }));
+
+export type UstaGirdisi = {
+  fullName: string;
+  phoneNumber: string;
+  email: string | null;
+  specialty: string | null;
+  city: string | null;
+  bio: string | null;
+  certifications: string[];
+  expertiseAreas: string[];
+};
+export const yonetimUstalari = () => istek<YonetimUstasi[]>("/api/admin/technicians/all");
+export const ustaKaydet = (id: string | null, g: UstaGirdisi) =>
+  istek<YonetimUstasi>(id ? `/api/admin/technicians/${id}` : "/api/admin/technicians", json(id ? "PUT" : "POST", g));
+export const ustaDurumu = (id: string, aktif: boolean) => istek<unknown>(`/api/admin/technicians/${id}/active`, json("POST", { isActive: aktif }));

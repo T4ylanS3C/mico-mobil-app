@@ -485,3 +485,37 @@ export type RandevuIstegi = {
   reason: string | null;
   requestedAt: string;
 };
+
+export type YonetimHizmeti = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  categoryId: string | null;
+  categoryName: string | null;
+  basePrice: number | null;
+  durationLabel: string | null;
+  tags: string[];
+  isActive: boolean;
+};
+
+export type YonetimPaketi = AbonelikPaketi & { isActive: boolean; subscriberCount: number; allowances: PaketHakki[] };
+
+export type YonetimUstasi = {
+  id: string;
+  fullName: string | null;
+  phoneNumber: string | null;
+  email: string | null;
+  specialty: string | null;
+  city: string | null;
+  bio: string | null;
+  certifications: string[];
+  expertiseAreas: string[];
+  isAvailable: boolean;
+  isActive: boolean;
+  memberSince: string;
+  openJobCount: number;
+  completedJobCount: number;
+  rating: number | null;
+  ratingCount: number;
+};
