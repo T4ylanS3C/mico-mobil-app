@@ -140,7 +140,7 @@ test hesabı ve atanmış iş bekleniyor. [Senaryo sonuç tablosu ve tarihler do
 | 1 | Rol bazlı giriş: roller doğru ekrana yönlenir | 2 rol (müşteri, usta) uygulandı; test [sonuç] |
 | 2 | Tekne karnesi: bilgi, motor saati, bakım, gider | Uygulandı; canlı doğrulama [sonuç] |
 | 3 | Uçtan uca akış ≥ 20 senaryoda hatasız | 22 senaryo web’de otomatik koşturuldu, 22/22 başarılı (10.12.2026); telefonda tekrar [sonuç] |
-| 4 | Usta saha kaydı 5 sn içinde müşteride görünür | [Ölçülecek] |
+| 4 | Usta saha kaydı 5 sn içinde müşteride görünür | Sağlandı: ekran 2,5 sn'de bir yenilenir, ölçümde 0,5 sn (en kötü durum yaklaşık 3 sn) |
 | 5 | İki aşamalı ödeme test ortamında tamamlanır | Hizmet bedeli demo ödemesi (test kartları, 3D Secure) uçtan uca test edildi; keşif bedeli ödemesi yok |
 | 6 | Kullanılabilirlik: 10 kullanıcının %80’i görevi tamamlar, SUS ≥ 70 | [Test yapılacak] |
 

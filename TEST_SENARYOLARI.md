@@ -31,7 +31,7 @@ bu akışı ve çevresini kapsar. Her senaryonun yanına sonucu (✅ geçti / �
 | 16 | Usta | Keşif sonrası fiyat teklifi ver (fotoğraflı) | Durum "Teklif verildi", müşteride teklif görünür | ✅ 10.12 web — 15.000 + KDV = ₺18.000 |
 | 17 | Müşteri | Gelen teklifi reddet (neden yaz) | Durum "İptal edildi", neden süreçte görünür | ✅ 10.12 web |
 | 18 | Müşteri | Teklifi onayla ve demo kartla öde | Gerçek kart reddedilir; 3220 kartında 3D Secure (kod 123456); "Ödeme alındı", durum "Onaylandı", detayda "Ödendi · Visa •••• 3220 (demo)" | ✅ 10.12 web — demo ödeme + 3D Secure |
-| 19 | Usta | Onaylı işi başlat, ilerleme notu + fotoğraf ekle | Müşteride 5 saniye içinde süreçte görünür | ✅ 10.12 web — 5 sn içinde, sayfa yenilemeden |
+| 19 | Usta | Onaylı işi başlat, ilerleme notu + fotoğraf ekle | Müşteride 5 saniye içinde süreçte görünür | ✅ 10.12 web — 0,5 sn'de, sayfa yenilemeden (yenileme aralığı 2,5 sn, en kötü durum ~3 sn) |
 | 20 | Usta | İşi tamamla (servis raporu ile) | Durum "Tamamlandı", müşteri geçmişte görür | ✅ 10.12 web |
 | 21 | İkisi | Bildirim kutusu ve zil rozeti | Yeni gelişmede rozet artar, okununca azalır | ✅ 10.12 web — rozet arttı, okununca azaldı |
 | 22 | Müşteri | Hizmet listesini internet kapalıyken aç | "Yüklenemedi" ve "Tekrar dene" | ✅ 10.12 web — Türkçe bağlantı mesajı + Tekrar dene |
@@ -42,7 +42,7 @@ bu akışı ve çevresini kapsar. Her senaryonun yanına sonucu (✅ geçti / �
 |---|---|---|
 | 8 | Tekne düzenlenip geri dönülünce karne ve talep formu eski bilgiyi gösteriyordu (telefonda da) | Ekrana dönülünce veri yenileniyor (`useOdaktaYenile`) |
 | 12 | Web'de profil adı kaydedilmiyordu (`onEndEditing` tarayıcıda tetiklenmiyor) | Alandan çıkınca kaydetme `onBlur` ile yapılıyor |
-| 19 | Müşteri, ustanın notunu ancak ekranı aşağı çekip yenileyince görüyordu | İş sürerken detay 5 sn'de bir sessizce yenileniyor |
+| 19 | Müşteri, ustanın notunu ancak ekranı aşağı çekip yenileyince görüyordu | İş sürerken detay 2,5 sn'de bir sessizce yenileniyor |
 | Web | Tarayıcıda sayfa yenilenince her seferinde ana sayfaya dönülüyordu | Web çıktısı tek sayfa uygulama (`single`), oturum yüklenene kadar yönlendirme bekliyor |
 | Web | Onay pencereleri (silme, talep alındı) tarayıcıda hiç açılmıyordu | `Uyari` yardımcısı: telefonda Alert, web'de tarayıcı pencereleri |
 

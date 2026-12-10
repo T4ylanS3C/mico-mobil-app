@@ -25,8 +25,8 @@ export default function IsDetayi() {
   const odemeli = fiyat.veri?.paymentMode === "demo";
   useOdaktaYenile(is.yenile); // ödeme ekranından dönünce güncel durum
   const t = is.veri;
-  // İş sürerken ustanın notları, teklif ve durum değişiklikleri 5 sn içinde ekrana gelir.
-  useAralikliYenile(is.sessizYenile, 5000, !!t && ["Requested", "Quoted", "Approved", "Started"].includes(t.status));
+  // İş sürerken ustanın notları, teklif ve durum değişiklikleri en geç ~2,5 sn içinde ekrana gelir.
+  useAralikliYenile(is.sessizYenile, 2500, !!t && ["Requested", "Quoted", "Approved", "Started"].includes(t.status));
 
   const [redAcik, setRedAcik] = useState(false);
   const [neden, setNeden] = useState("");
