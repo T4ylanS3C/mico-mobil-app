@@ -30,7 +30,7 @@ bu akışı ve çevresini kapsar. Her senaryonun yanına sonucu (✅ geçti / �
 | 15 | Usta | Atanan işi kabul et | İş "kabul bekliyor" etiketinden çıkar | ✅ 10.12 web |
 | 16 | Usta | Keşif sonrası fiyat teklifi ver (fotoğraflı) | Durum "Teklif verildi", müşteride teklif görünür | ✅ 10.12 web — 15.000 + KDV = ₺18.000 |
 | 17 | Müşteri | Gelen teklifi reddet (neden yaz) | Durum "İptal edildi", neden süreçte görünür | ✅ 10.12 web |
-| 18 | Müşteri | Teklifi onayla | Durum "Onaylandı" | ✅ 10.12 web (ödemesiz onay) |
+| 18 | Müşteri | Teklifi onayla ve demo kartla öde | Gerçek kart reddedilir; 3220 kartında 3D Secure (kod 123456); "Ödeme alındı", durum "Onaylandı", detayda "Ödendi · Visa •••• 3220 (demo)" | ✅ 10.12 web — demo ödeme + 3D Secure |
 | 19 | Usta | Onaylı işi başlat, ilerleme notu + fotoğraf ekle | Müşteride 5 saniye içinde süreçte görünür | ✅ 10.12 web — 5 sn içinde, sayfa yenilemeden |
 | 20 | Usta | İşi tamamla (servis raporu ile) | Durum "Tamamlandı", müşteri geçmişte görür | ✅ 10.12 web |
 | 21 | İkisi | Bildirim kutusu ve zil rozeti | Yeni gelişmede rozet artar, okununca azalır | ✅ 10.12 web — rozet arttı, okununca azaldı |

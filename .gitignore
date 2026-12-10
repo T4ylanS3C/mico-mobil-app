@@ -48,3 +48,8 @@ example
 !.env.example
 # Senaryo testi çıktıları
 scripts/senaryo-testi/cikti/
+
+# Firebase / FCM (gizli)
+google-services.json
+GoogleService-Info.plist
+*-firebase-adminsdk-*.json

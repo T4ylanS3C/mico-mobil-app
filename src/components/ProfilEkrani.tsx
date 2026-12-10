@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Dugme } from "@/components/Dugme";
 import { Ekran } from "@/components/Ekran";
 import { EkranBasligi } from "@/components/EkranBasligi";
@@ -58,9 +58,8 @@ export function ProfilEkrani() {
         fullName: sonraki.fullName,
         avatarAssetId: sonraki.avatarAssetId,
         smsNotificationsEnabled: sonraki.smsNotificationsEnabled,
-        emailNotificationsEnabled: sonraki.emailNotificationsEnabled,
         preferredLanguage: sonraki.preferredLanguage,
-        calendarDigestEnabled: sonraki.calendarDigestEnabled,
+        pushNotificationsEnabled: sonraki.pushNotificationsEnabled ?? true,
       });
       setProfil(yeni);
       setAd(yeni.fullName);
@@ -137,19 +136,14 @@ export function ProfilEkrani() {
               degisti={(v) => kaydet({ smsNotificationsEnabled: v })}
             />
             <TercihSatiri
-              baslik="E-posta ile bilgilendir"
-              aciklama="Aynı bildirimler e-posta adresinize iletilir."
-              deger={profil.emailNotificationsEnabled}
-              degisti={(v) => kaydet({ emailNotificationsEnabled: v })}
-            />
-            <TercihSatiri
-              baslik="Takvim ile bilgilendir"
-              aciklama="O gün işiniz varsa sabah 06:00'da e-posta ile hatırlatılır."
-              deger={profil.calendarDigestEnabled}
-              degisti={(v) => kaydet({ calendarDigestEnabled: v })}
+              baslik="Anlık bildirim (push)"
+              aciklama="Teklif, usta, randevu ve iş gelişmelerinde telefonunuza bildirim gönderilir."
+              not={Platform.OS === "web" ? "Tarayıcıda push yok; bildirimler zil simgesinde görünür." : undefined}
+              deger={profil.pushNotificationsEnabled ?? true}
+              degisti={(v) => kaydet({ pushNotificationsEnabled: v })}
             />
             <Text style={yazi.soluk}>
-              Ödeme ve güvenlikle ilgili zorunlu bildirimler bu tercihlerden bağımsız olarak gönderilir.
+              Tüm gelişmeler bu tercihlerden bağımsız olarak uygulamadaki bildirimlerde (zil simgesi) görünür.
             </Text>
           </View>
 

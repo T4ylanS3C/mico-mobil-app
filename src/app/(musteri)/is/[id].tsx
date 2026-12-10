@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Dugme } from "@/components/Dugme";
@@ -8,8 +8,9 @@ import { IsOzeti } from "@/components/IsOzeti";
 import { MetinGirdisi } from "@/components/MetinGirdisi";
 import { RandevuDegisikligi } from "@/components/RandevuDegisikligi";
 import { VeriDurumu } from "@/components/VeriDurumu";
+import { fiyatiGetir } from "@/lib/api/katalog";
 import { talebiGeriCek, talepGetir, teklifiOnayla, teklifiReddet } from "@/lib/api/talepler";
-import { useAralikliYenile, useVeri } from "@/lib/useVeri";
+import { useAralikliYenile, useOdaktaYenile, useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
 
 // Müşteri iş detayı (GET /api/requests/{id}): ortak özet + teklif geldiğinde onaylama veya reddetme.
@@ -18,6 +19,11 @@ export default function IsDetayi() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const getir = useCallback(() => talepGetir(id), [id]);
   const is = useVeri(getir);
+  const router = useRouter();
+  const fiyat = useVeri(fiyatiGetir);
+  // Demo ödeme açıksa teklif onayı ödeme ekranından yapılır.
+  const odemeli = fiyat.veri?.paymentMode === "demo";
+  useOdaktaYenile(is.yenile); // ödeme ekranından dönünce güncel durum
   const t = is.veri;
   // İş sürerken ustanın notları, teklif ve durum değişiklikleri 5 sn içinde ekrana gelir.
   useAralikliYenile(is.sessizYenile, 5000, !!t && ["Requested", "Quoted", "Approved", "Started"].includes(t.status));
@@ -94,7 +100,9 @@ export default function IsDetayi() {
             <View style={styles.kutu}>
               <Text style={styles.baslik}>Teklif sizin onayınızı bekliyor</Text>
               <Text style={yazi.soluk}>
-                Teklifi onaylarsanız usta işe başlar. Reddederseniz talep kapanır.
+                {odemeli
+                  ? "Teklifi kartla ödeyerek onaylarsanız usta işe başlar (demo ödeme, gerçek para çekilmez). Reddederseniz talep kapanır."
+                  : "Teklifi onaylarsanız usta işe başlar. Reddederseniz talep kapanır."}
               </Text>
               {redAcik ? (
                 <>
@@ -112,7 +120,14 @@ export default function IsDetayi() {
               ) : (
                 <>
                   {hata ? <Text style={styles.hata}>{hata}</Text> : null}
-                  <Dugme yazi="Teklifi onayla" basildi={onayla} yukleniyor={onayliyor} />
+                  {odemeli ? (
+                    <Dugme
+                      yazi="Teklifi onayla ve öde"
+                      basildi={() => router.push({ pathname: "/(musteri)/odeme/[id]", params: { id: t.id } })}
+                    />
+                  ) : (
+                    <Dugme yazi="Teklifi onayla" basildi={onayla} yukleniyor={onayliyor} pasif={fiyat.yukleniyor} />
+                  )}
                   <Dugme ikincil yazi="Teklifi reddet" basildi={() => setRedAcik(true)} />
                 </>
               )}

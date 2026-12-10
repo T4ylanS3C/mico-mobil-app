@@ -101,6 +101,27 @@ ilerleme notu ve tamamlanması (müşteri), randevu değişikliği isteği ve so
 bildirim ilgili talebe bağlıdır. Mobilde bildirime dokunulduğunda o işin ayrıntısı açılır. Okunmamış sayısı ve
 okundu durumu sunucuda tutulur.
 
+Telefona anlık bildirim (push) "giden kutusu" (outbox) deseniyle gönderilir. Bildirim kaydı, olayı yaratan veritabanı
+işlemiyle birlikte yazılır; dış servise istek işlem içinde yapılmaz. Böylece push servisi yavaşlasa ya da hata verse
+bile asıl işlem (ör. teklif onayı) etkilenmez ve bildirim kaybolmaz. Arka plandaki görev 3 saniyede bir gönderilmemiş
+kayıtları `FOR UPDATE SKIP LOCKED` ile kilitleyerek alır; bu sayede birden fazla sunucu örneği aynı bildirimi iki kez
+göndermez. Gönderim Expo Push servisi üzerinden yapılır (Android'de Firebase Cloud Messaging, iOS'ta APNs). Her
+kaydın sonucu (gönderildi, kullanıcı kapattı, jeton yok) saklanır; uygulaması silinmiş cihazların jetonları
+`DeviceNotRegistered` yanıtıyla otomatik devre dışı bırakılır. Kullanıcı push tercihini kapatabilir; bu durumda
+bildirim yalnız uygulama içinde görünür. E-posta bildirimi, kullanıcıların uygulama içi bildirim ve push ile yeterince
+bilgilendirildiği değerlendirilerek kapsam dışı bırakılmıştır.
+
+## X.6.1 Demo kart ödemesi
+
+Gerçek kart ödemesi bir ödeme kuruluşuyla sözleşme, şirket belgeleri ve PCI-DSS uyumu gerektirdiğinden proje
+kapsamında ödeme akışı demo olarak gerçekleştirilmiştir. Akış gerçek bir ödeme ekranının adımlarını izler: kart
+bilgileri, Luhn algoritmasıyla kart numarası, son kullanma tarihi ve CVC doğrulaması, 3D Secure doğrulama adımı,
+banka reddi ve başarılı ödeme. Yalnız önceden tanımlı test kartları kabul edilir; gerçek bir kart numarası
+girildiğinde istek reddedilir ve hiçbir bilgi kaydedilmez. Kart numarasının tamamı ve CVC hiçbir koşulda saklanmaz;
+yalnız kart markası ve son dört hane tutulur. Başarılı ödeme ve teklif onayı aynı veritabanı işleminde yapılır;
+aynı teklif için ikinci başarılı ödeme benzersiz indeksle engellenir (çift ödeme koruması). Gerçek bir ödeme
+kuruluşuna geçişte yalnız kart doğrulama adımının sağlayıcı çağrısıyla değiştirilmesi yeterlidir.
+
 ## X.7 Kategori önerisi ("Sorunu tarif edin")
 
 Müşteri sorununu serbest metinle anlatır ve sistem uygun hizmet kategorilerini önerir. İki yöntem vardır:
@@ -126,12 +147,14 @@ bulunur. Panel aynı API'yi kullandığı için ayrı bir backend gerektirmez.
 
 ## X.9 Test
 
-- **Uçtan uca akış testi** (`npm run test:akis`): çalışan backend'e gerçek HTTP istekleri gönderen 86 kontrolden
+- **Uçtan uca akış testi** (`npm run test:akis`): çalışan backend'e gerçek HTTP istekleri gönderen 103 kontrolden
   oluşur. Müşteri, usta ve yönetici olarak giriş yapılır. Talep oluşturma, bildirim ve sayaç, takvim, randevu
   değişikliği (oluşturma, ikinci isteğin engellenmesi, geri çekme, geçmiş gün kontrolü, yönetici onayı), usta ataması,
   kabul ve red, teklif, onay, işin başlatılması, fotoğraflı ve ekip içi notlar, raporla tamamlama ve tekne karnesine
   yansıma, geri çekme, teklif reddi ile yetki kontrolleri (401, 403, 404) sınanır. Test boş bir veritabanına şemanın
-  kurulmasından sonra da çalıştırılmış ve tüm kontrolleri geçmiştir.
+  kurulmasından sonra da çalıştırılmış ve tüm kontrolleri geçmiştir. Demo ödeme (test kartları, gerçek kart reddi,
+  3D Secure, banka reddi, çift ödeme) ve push (jeton kaydı, sahte push sunucusuna gönderim, tercih kapalıyken
+  gönderilmemesi) kontrolleriyle birlikte toplam 103 kontrol vardır.
 - **Mobil birim testleri:** 39 test (API istemcisi, token yenileme, yardımcı fonksiyonlar).
 - **Kullanıcı testi (SUS):** [katılımcı sayısı, puan ve yorum eklenecek]
 
@@ -142,9 +165,10 @@ dosyalarıyla otomatik kurulur. Sunum için seçilen ortam: [ekip kararı: VPS /
 
 ## X.11 Sınırlılıklar
 
-- Kart ile ödeme yoktur; teklif onayı ödemesiz yapılır. [Kapsam kararı eklenecek]
+- Kart ödemesi demodur; gerçek para çekilmez (bkz. X.6.1).
 - Gerçek SMS gönderimi NetGSM entegrasyonu olarak yazılmış, ancak hesap olmadan denenememiştir. Geliştirmede kod
   ekranda gösterilir.
 - Fotoğraflar sunucunun diskinde tutulur; ölçeklenme için bulut depolamaya geçilmesi gerekir.
-- Push bildirim, e-posta bildirimi, Google ile giriş ve canlı mesajlaşma yoktur.
+- E-posta bildirimi, Google ile giriş ve canlı mesajlaşma kapsam dışıdır. Push bildirimi Expo Go'da çalışmaz;
+  ayrı derlenmiş uygulama (APK) gerekir.
 - Abonelik planları örnek veridir; Miço Usta'nın gerçek paketleriyle değiştirilmelidir.

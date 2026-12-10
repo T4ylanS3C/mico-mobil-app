@@ -67,6 +67,12 @@ export function IsOzeti({ talep: t }: { talep: TalepDetayi }) {
           <Text style={styles.tutar}>{paraYaz(t.quotedTotalAmount)}</Text>
           <Text style={yazi.soluk}>KDV dahil</Text>
           {t.quoteNote ? <Text style={yazi.govde}>{t.quoteNote}</Text> : null}
+          {"payment" in t && t.payment ? (
+            <Text style={styles.odendi}>
+              ✓ Ödendi · {t.payment.cardBrand} •••• {t.payment.cardLast4}
+              {t.payment.isDemo ? " (demo)" : ""}
+            </Text>
+          ) : null}
         </View>
       ) : null}
 
@@ -110,6 +116,7 @@ export function IsOzeti({ talep: t }: { talep: TalepDetayi }) {
 }
 
 const styles = StyleSheet.create({
+  odendi: { color: renk.basari, fontWeight: "700" },
   ust: { gap: bosluk.sm },
   kutu: {
     backgroundColor: renk.kart,

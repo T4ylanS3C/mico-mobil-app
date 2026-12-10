@@ -86,15 +86,16 @@ Dağılım [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)'deki sorumluluk alanlarına g�
 ### Fatma Merve Şengün (tasarım, bildirim, ödeme, doküman)
 - [ ] Figma prototipinin linkini ve ekran görüntülerini depoya ekle (`docs/tasarim/`).
 - [ ] KVKK / aydınlatma metni: **taslak ve ekran hazır** (`src/lib/kvkk.ts`, Profil → KVKK, giriş ekranında bağlantı). Köşeli parantezli şirket bilgileri doldurulup hukukçuya onaylatılmalı.
-- [ ] Ödeme ekranlarının tasarımı. Backend'de kart ödemesi şu an kapalı, o yüzden önce tasarım hazırlanır.
+- [x] Ödeme ekranı: demo kart ödemesi ve 3D Secure adımı yapıldı (`src/app/(musteri)/odeme/[id].tsx`). Figma'yla görsel uyum kontrol edilmeli.
+- [ ] Push için Firebase projesi ve Expo hesabı kurulumu (bkz. [EKIP_KURULUM_REHBERI.md](EKIP_KURULUM_REHBERI.md) → Push bildirimleri), ardından APK'da deneme.
 - [ ] Tez raporunun kendi bölümleri ve kaynakça. Yağız'ın bölümleri [docs/TEZ_TASLAGI.md](docs/TEZ_TASLAGI.md)'de.
 - [ ] Kullanıcı testi (SUS) organizasyonu: katılımcı bulma ve anket.
 
 ### Yağız Sarıca (API entegrasyonu, test)
 - [x] [TEST_SENARYOLARI.md](TEST_SENARYOLARI.md)'deki 22 senaryoyu koştur, sonuçları kaydet (web'de otomatik, 22/22; cihaza özgü adımlar telefonda tekrar denenmeli).
 - [ ] SUS sonuçlarını hesapla, tez taslağındaki `[…]` yerlerini doldur.
-- [ ] Kart ödemesi: kapsam kararı bekliyor. Teklif onayı ödemesiz olarak çalışıyor.
-- [ ] Google ile giriş (OAuth istemci kimliği gerekir).
+- [x] Kart ödemesi: demo olarak yapıldı (karar: gerçek ödeme kapsam dışı).
+- [x] Google ile giriş: kapsam dışı (karar). E-posta bildirimi de kapsam dışı; yerine push bildirimi yapıldı.
 - [x] Kendi backend kararı: verildi, Node.js + PostgreSQL backend kuruldu.
 
 ### İsteğe bağlı geliştirmeler
@@ -104,18 +105,18 @@ Dağılım [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)'deki sorumluluk alanlarına g�
 
 ## 6. Bilinen sorunlar ve sınırlar
 
-- **Kart ödemesi:** Yok (`cardPaymentsEnabled: false`). Teklif onayı ödemesiz yapılıyor.
+- **Kart ödemesi:** Demo. Yalnız test kartları kabul edilir, gerçek para çekilmez (backend `.env` → `ODEME_MODU`).
 - **Keşif bedeli 0:** Canlıda keşif ücretsiz, ekranda "Ücretsiz" yazıyor. Sunum için demo fiyat bayrağı var.
 - **Türkçe karakterli arama:** Canlı API'de sonuç vermediği için arama cihazda yapılıyor.
 - **Web sürümü:** Tam çalışır. Farklar: harita OpenStreetMap ile çizilir (internet gerekir), giriş bilgisi sekme
   kapanınca silinir, onay pencereleri tarayıcının kendi pencereleridir. Kamera ve gerçek konum için telefonda deneyin.
 - **Expo Go simgesi:** Expo Go her projeyi kendi simgesiyle açar. Uygulamanın simgesi APK'da görünür.
 - **Önizleme modu:** Giriş ekranındaki "çevrimdışı önizleme" sunucuya bağlanmaz. Bu modda takvim ve işler yüklenmez.
-- **E-posta bildirimi:** Profilde "E-posta ile bilgilendir" ve "Takvim ile bilgilendir" tercihleri kaydediliyor, ama backend
-  henüz e-posta göndermiyor.
+- **Push bildirimi:** Expo Go'da ve web'de çalışmaz; APK gerekir ve Firebase/Expo kurulumu yapılmadan jeton alınmaz.
+  Bildirimler her durumda uygulama içindeki zil ikonunda görünür.
 - **Backend tek bilgisayarda:** Sunucuya taşınana kadar Merve'nin bilgisayarı açık ve aynı ağda olmalı
   (bkz. backend `docs/SUNUCUYA_TASIMA.md`).
-- **Yok:** push bildirim, canlı mesajlaşma, Google girişi.
+- **Kapsam dışı:** e-posta bildirimi, canlı mesajlaşma, Google girişi.
 
 ## 7. Belgeler
 

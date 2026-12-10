@@ -43,6 +43,7 @@ export type Fiyatlandirma = {
   priority: { totalAmount: number };
   currency: string;
   cardPaymentsEnabled?: boolean;
+  paymentMode?: "demo" | "kapali"; // kendi backend'imiz: "demo" iken teklif onayı test kartıyla ödenir
 };
 
 export type OtpSonucu = {
@@ -86,6 +87,7 @@ export type Profil = {
   emailNotificationsEnabled: boolean;
   preferredLanguage: Dil;
   calendarDigestEnabled: boolean;
+  pushNotificationsEnabled?: boolean; // kendi backend'imiz; eski canlı API göndermez
 };
 
 // PUT /api/users/me gövdesi
@@ -94,9 +96,8 @@ export type ProfilGuncelleme = Pick<
   | "fullName"
   | "avatarAssetId"
   | "smsNotificationsEnabled"
-  | "emailNotificationsEnabled"
   | "preferredLanguage"
-  | "calendarDigestEnabled"
+  | "pushNotificationsEnabled"
 >;
 
 export type Bildirim = {
@@ -258,6 +259,35 @@ export type TalepDetayi = TalepOzeti & {
   attachments: Ek[];
   pendingAppointmentChange?: BekleyenRandevuDegisikligi | null;
   timeline: ZamanCizelgesiKaydi[];
+  payment?: OdemeBilgisi | null;
+};
+
+// Başarılı ödeme (kartın yalnız son 4 hanesi)
+export type OdemeBilgisi = {
+  status: "Succeeded";
+  amount: number;
+  currency: string;
+  cardBrand: string;
+  cardLast4: string;
+  isDemo: boolean;
+  paidAt: string;
+};
+
+// POST /api/requests/{id}/payment/demo yanıtı
+export type DemoOdemeSonucu = {
+  payment: {
+    id: string;
+    status: "RequiresAction" | "Succeeded" | "Failed";
+    amount: number;
+    currency: string;
+    cardBrand: string;
+    cardLast4: string;
+    failureReason: string | null;
+    isDemo: boolean;
+    paidAt: string | null;
+  };
+  requiresAction: { type: "3DSecure"; bankName: string; hint: string } | null;
+  request: TalepDetayi | null;
 };
 
 export type TakvimIsi = {

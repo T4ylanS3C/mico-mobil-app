@@ -32,13 +32,13 @@ istemcidir; yeni backend yazılmamıştır. Mobilde iki rol desteklenir: **tekne
 | Rol bazlı giriş ve yetkilendirme | Tamamlandı | Telefon + SMS kodu; müşteri ve usta ayrı akış |
 | Tekne karnesi (tekne, motor saati, bakım, gider) | Tamamlandı | Servis kayıtları ve giderler elle de eklenebilir |
 | Hizmet talebi ve paket yönetimi | Kısmen | Talep tamam; abonelik başvurusu web’de |
-| Keşif → teklif → onay → hizmet → rapor akışı | Kısmen | Teklif onayı kart ödemesi gerektirir; backend’de kart ödemeleri kapalı |
+| Keşif → teklif → onay → hizmet → rapor akışı | Tamamlandı | Teklif onayı demo kart ödemesiyle (3D Secure adımı dahil) yapılır |
 | Usta görevleri, servis formu, fotoğraflı rapor | Tamamlandı | Canlıda usta senaryosu denenecek [sonuç] |
-| Bildirim altyapısı | Kısmen | Bildirim kutusu ve tercihler var; cihaz push’u için backend ucu yok |
-| İki aşamalı ödeme (keşif ve hizmet bedeli) | Yapılamadı | Backend’de kart ödemeleri kapalı; keşif ücretsiz |
+| Bildirim altyapısı | Tamamlandı | Uygulama içi bildirim kutusu ve push bildirimi (APK’da; Expo Go push almaz) |
+| İki aşamalı ödeme (keşif ve hizmet bedeli) | Kısmen | Hizmet bedeli demo kartla ödenir; keşif ücretsiz, gerçek ödeme kuruluşu entegrasyonu yok |
 | Yapay zekâ destekli tanı asistanı | Kısmen | Backend’in kategori öneri ucu kullanıldı; arıza analizi değil |
 
-Canlı mesajlaşma ve push bildirim backend’de karşılığı olmadığı için kapsam dışı bırakılmıştır.
+Canlı mesajlaşma, e-posta bildirimi ve Google ile giriş kapsam dışı bırakılmıştır. Kart ödemesi, ödeme kuruluşu sözleşmesi gerektirdiğinden demo olarak gerçekleştirilmiştir.
 
 ## 3. Sistem mimarisi
 
@@ -139,9 +139,9 @@ test hesabı ve atanmış iş bekleniyor. [Senaryo sonuç tablosu ve tarihler do
 |---|---|---|
 | 1 | Rol bazlı giriş: roller doğru ekrana yönlenir | 2 rol (müşteri, usta) uygulandı; test [sonuç] |
 | 2 | Tekne karnesi: bilgi, motor saati, bakım, gider | Uygulandı; canlı doğrulama [sonuç] |
-| 3 | Uçtan uca akış ≥ 20 senaryoda hatasız | Senaryolar hazır; teklif onayı kart ödemesine bağlı [sonuç] |
+| 3 | Uçtan uca akış ≥ 20 senaryoda hatasız | 22 senaryo web’de otomatik koşturuldu, 22/22 başarılı (10.12.2026); telefonda tekrar [sonuç] |
 | 4 | Usta saha kaydı 5 sn içinde müşteride görünür | [Ölçülecek] |
-| 5 | İki aşamalı ödeme test ortamında tamamlanır | Backend’de kart ödemeleri kapalı; yapılamadı |
+| 5 | İki aşamalı ödeme test ortamında tamamlanır | Hizmet bedeli demo ödemesi (test kartları, 3D Secure) uçtan uca test edildi; keşif bedeli ödemesi yok |
 | 6 | Kullanılabilirlik: 10 kullanıcının %80’i görevi tamamlar, SUS ≥ 70 | [Test yapılacak] |
 
 ### 7.4 Kullanılabilirlik testi (SUS)
@@ -157,9 +157,9 @@ backend ile sunum arasındaki farkların değerlendirilmesi, canlı sistemde den
 telefonda doğrulanması geliştiriciye aittir. [Kullanılan araç ve kapsam, üniversitenin beyan biçimine göre netleştirilecek]
 
 ## 9. Sınırlılıklar ve gelecek çalışma
-- Kart ödemesi (3D Secure) ve teklif onayı: backend’de kart ödemeleri açıldığında mobil akış eklenecek.
-- Google ile giriş: Google Cloud OAuth istemci kimlikleri gerekir.
-- Push bildirim ve canlı mesajlaşma: backend’de uç noktalar tanımlanmalıdır.
+- Gerçek kart ödemesi: bir ödeme kuruluşu (iyzico, PayTR vb.) ile sözleşme ve entegrasyon gerekir; demo akış buna hazırdır.
+- Google ile giriş ve e-posta bildirimi: kapsam dışı bırakıldı.
+- Canlı mesajlaşma: kapsam dışı.
 - Abonelik başvurusu ve ev hizmetleri (backend’de yeni genişliyor) mobil kapsamda değerlendirilmelidir.
 - Arıza analizi: şu an yalnızca kategori önerisi var; görsel/sesli tanı gelecek çalışmadır.
 

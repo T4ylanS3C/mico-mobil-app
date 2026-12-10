@@ -79,12 +79,28 @@ async def main():
         await m.screenshot(path=os.path.join(CIKTI, "16m.png"), full_page=True)
 
 
-        # 18: onayla
-        await tikla(m, "Teklifi onayla"); await bekle(m, 3000)
+        # 18: teklifi onayla ve demo kartla öde (3D Secure)
+        await tikla(m, "Teklifi onayla ve öde"); await bekle(m, 2500)
+        demo_uyari = "DEMO ÖDEME" in await metin(m)
+        await alan(m, "Kart üzerindeki ad", "TEST KULLANICI")
+        await alan(m, "Kart numarası", "4111111111111111")
+        await alan(m, "Son kullanma", "1230"); await alan(m, "CVC", "123")
+        await tikla(m, "₺18.000 öde"); await bekle(m, 2500)
+        gercek_red = "test kart" in await metin(m)
+        await m.screenshot(path=os.path.join(CIKTI, "18a-gercek-kart-reddi.png"), full_page=True)
+        await tikla(m, "4000 0000 0000 3220"); await bekle(m, 500)
+        await tikla(m, "₺18.000 öde"); await bekle(m, 2500)
+        uc_d = "3D Secure" in await metin(m)
+        await m.screenshot(path=os.path.join(CIKTI, "18b-3d-secure.png"), full_page=True)
+        await alan(m, "Doğrulama kodu", "123456")
+        await tikla(m, "Onayla"); await bekle(m, 3000)
+        alindi = "Ödeme alındı" in await metin(m)
+        await m.screenshot(path=os.path.join(CIKTI, "18c-odeme-alindi.png"), full_page=True)
+        await tikla(m, "İşe dön"); await bekle(m, 3000)
         t = await metin(m)
-        kaydet(18, "Onaylandı" in t and "Teklifi onayla" not in t, "Durum \"Onaylandı\" (ödemesiz onay)")
-        await m.screenshot(path=os.path.join(CIKTI, "18.png"))
-
+        kaydet(18, demo_uyari and gercek_red and uc_d and alindi and "Onaylandı" in t and "•••• 3220" in t,
+               f"Demo uyarısı: {demo_uyari}; gerçek kart reddi: {gercek_red}; 3D Secure: {uc_d}; ödeme alındı: {alindi}; detayda \"Ödendi · Visa •••• 3220 (demo)\"")
+        await m.screenshot(path=os.path.join(CIKTI, "18.png"), full_page=True)
 
         # 17: ikinci işin teklifini reddet
         await m.go_back(); await bekle(m, 2000)

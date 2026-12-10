@@ -4,6 +4,7 @@ import { ApiHatasi } from "@/lib/api/client";
 import { jetonYonetici } from "@/lib/api/jetonYonetici";
 import type { Kullanici, Tokenlar } from "@/lib/api/tipler";
 import { refreshTokenOku, refreshTokenSil, refreshTokenYaz } from "@/lib/depo";
+import { pushKaydi, pushKaydiniSil } from "@/lib/push";
 
 // Mobilde yalnızca Müşteri ve Usta akışı var; Admin web panelinde kalır.
 export type Rol = "Customer" | "Technician";
@@ -89,7 +90,13 @@ export function OturumSaglayici({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  // Gerçek oturum açılınca (önizleme değil) cihazı push bildirimleri için kaydet.
+  useEffect(() => {
+    if (kullanici && kullanici.id !== "onizleme" && kullanici.role !== "Admin") void pushKaydi();
+  }, [kullanici?.id]);
+
   const cikisYap = useCallback(async () => {
+    await pushKaydiniSil(); // oturum kapanmadan, yetkiyle silinmeli
     const rt = await refreshTokenOku();
     if (rt && jetonYonetici.erisimOku()) {
       try {

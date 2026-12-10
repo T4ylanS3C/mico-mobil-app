@@ -112,6 +112,33 @@ eas build -p android --profile preview
 - `http://` adreslere bağlanabilmesi için `app.json`'da `usesCleartextTraffic` açıktır. HTTPS'e geçince kapatın.
 - iPhone'a kurulum Apple geliştirici hesabı (ücretli) gerektirir.
 
+## Push bildirimleri (telefona anlık bildirim)
+
+**Expo Go push almaz** (Expo SDK 53'ten beri). Expo Go'da uygulama çalışır, bildirimler yine uygulama içindeki zil
+ikonunda görünür; yalnız telefonun bildirim çubuğuna düşmez. Telefonda push görmek için APK gerekir. Bir kez yapılır:
+
+1. **Expo hesabı ve proje kimliği:** `eas login`, ardından proje klasöründe `eas init`. Bu komut `app.json` →
+   `extra.eas.projectId` alanını doldurur. Bu alan boşken uygulama push jetonu almaz (hata da vermez).
+2. **Firebase (yalnız Android):** <https://console.firebase.google.com> → yeni proje → Android uygulaması ekle,
+   paket adı `com.micousta.mobil`. İndirilen `google-services.json` dosyasını proje köküne koyun ve `app.json` →
+   `android` içine `"googleServicesFile": "./google-services.json"` ekleyin.
+3. **FCM anahtarını Expo'ya verin:** Firebase → Proje ayarları → Hizmet hesapları → "Yeni özel anahtar oluştur"
+   (JSON). Sonra `eas credentials` → Android → `com.micousta.mobil` → Google Service Account →
+   "Push Notifications (FCM V1)" → JSON dosyasını yükleyin. **Bu JSON gizlidir, depoya koymayın.**
+4. **APK'yı derleyin:** `eas build -p android --profile preview` (yukarıdaki bölüm). Kurup giriş yapınca uygulama
+   bildirim izni ister; izin verilirse jeton backend'e kaydedilir.
+5. **Deneyin:** Başka bir hesapla (ör. usta) teklif verin; müşterinin telefonuna birkaç saniye içinde bildirim düşer.
+   Bildirime dokununca ilgili iş açılır. Profil → "Anlık bildirim" kapatılırsa push gelmez.
+
+Sorun olursa backend veritabanında `notifications.push_sonucu` sütununa bakın ("jeton yok", "kullanici kapatti",
+"gonderildi" ya da hata metni). iPhone için Apple geliştirici hesabı gerekir.
+
+## Demo kart ödemesi
+
+Teklif geldiğinde müşteri "Teklifi onayla ve öde" ile ödeme ekranına gider. Ekranda **DEMO** yazar, gerçek para
+çekilmez. Test kartlarına dokunmak formu doldurur: 4242 4242 4242 4242 (başarılı), 4000 0000 0000 3220 (3D Secure,
+kod `123456`), 4000 0000 0000 0002 (banka reddi). Gerçek kart numarası kabul edilmez ve kaydedilmez.
+
 ## Gerekmeyenler
 - Docker: zorunlu değil (backend'i sunucuya taşırken kullanılabilir).
 - Android Studio / Xcode: yalnız emülatör ya da yerel derleme için.
