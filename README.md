@@ -1,10 +1,11 @@
 # Miço Usta Mobil
 
 İstanbul Gedik Üniversitesi · MFK420 Mezuniyet Projesi. [micousta.com](https://micousta.com)'daki tekne bakım ve
-teknik servis hizmetinin mobil uygulaması (React Native + Expo, TypeScript). Yeni backend yazılmadı; uygulama mevcut canlı
-API'ye bağlanır.
+teknik servis hizmetinin mobil uygulaması (React Native + Expo, TypeScript). Uygulama kendi backend'imize bağlanır
+(Node.js + Express + PostgreSQL, ayrı depo: `mico-usta-backend`). Üç rol vardır: tekne sahibi, usta ve yönetici.
 
 > Projeye yeni katılıyorsan önce **[DEVIR_TESLIM.md](DEVIR_TESLIM.md)**'yi oku: kurulum, kod haritası, kurallar ve kalan işler.
+> Bu sürümde nelerin eklendiği, düzeltildiği ve değiştiği: **[DEGISIKLIKLER.md](DEGISIKLIKLER.md)**.
 
 ## Çalıştırma
 
@@ -32,15 +33,18 @@ src/
   app/                  Expo Router ekranları
     giris, dogrulama    Telefon + SMS koduyla giriş
     (musteri)/          Tekne sahibi akışı
-      (sekmeler)/       Keşfet · Hizmetler · İşlerim · Teknelerim · Profil
-      hizmet, talep, is, tekne, abonelik, marinalar, tarif-et
+      (sekmeler)/       Özet · Hizmetler · İşlerim · Teknelerim · Profil
+      hizmet, talep, is, odeme, tekne, abonelik, marinalar, tarif-et
     (usta)/             Usta akışı
-      (sekmeler)/       Takvim · İşlerim · Profil
-      is/               İş detayı: kabul, teklif, başlat, günlük, tamamla
-    bildirimler         Bildirim kutusu (iki akış)
+      (sekmeler)/       Genel · Takvim · İşlerim · Tekneler · Profil
+      is/               İş detayı: kabul, teklif, başlat, yapılan işler, tamamla
+    (yonetici)/         Yönetici (operasyon) akışı
+      (sekmeler)/       Panel · Emirler · Müşteriler · Yönetim · Profil
+      is, yeni-emir, is-ata, hizmet, paket, usta, rapor
+    bildirimler         Bildirim kutusu (üç rol)
   components/           Ortak bileşenler
   context/              Oturum (rol, token)
-  lib/api/              Canlı API istemcisi ve uç çağrıları
+  lib/api/              Backend istemcisi ve uç çağrıları
   lib/                  Yardımcılar (tarih, para, konum, durum etiketleri)
   theme/                Renk, boşluk, yazı
 ```
@@ -49,27 +53,26 @@ src/
 
 | Alan | Durum |
 |---|---|
-| Giriş (telefon + SMS), güvenli oturum, otomatik token yenileme | Hazır |
-| Hizmet kataloğu: arama, kategori süzgeci, detay | Hazır |
-| Abonelik paketleri (liste, detay) | Hazır (başvuru web'de) |
-| Teknelerim: ekleme, düzenleme, silme, fotoğraf | Hazır |
-| Keşif talebi (tekne, marina, gün, açıklama, fotoğraf) | Hazır (ücretsiz keşifte) |
-| Müşteri İşlerim, iş detayı, fotoğraflı süreç, teklif reddi | Hazır |
-| Usta: işler, takvim, atama kabul/red, teklif, başlat, günlük, tamamla | Hazır |
-| Profil, bildirim tercihleri, bildirim kutusu | Hazır |
-| Marinalar: liste, harita, bana yakın | Hazır |
-| "Sorunu tarif edin": yapay zekâ kategori önerisi | Hazır |
-| Kart ödemesi / teklif onayı | Backend'de kart ödemeleri kapalı |
-| Google ile giriş, push bildirim, canlı mesajlaşma | Yok (bkz. aşağıdaki notlar) |
+| Giriş (telefon + SMS), güvenli oturum, otomatik token yenileme, üç rol | Hazır |
+| Tekne sahibi Özet sayfası, hizmet kataloğu (arama, kategori, keşif etiketi) | Hazır |
+| Teknelerim ve dijital karne (teknik kimlik, motor saati, servis geçmişi, giderler, PDF rapor) | Hazır |
+| Keşif talebi, İşlerim, iş akışı çizelgesi, fotoğraflı süreç, yapılan işler, değerlendirme | Hazır |
+| Teklif onayı: demo kart ödemesi (3D Secure) ya da paket hakkı | Hazır (ödeme demodur) |
+| Abonelik: Miço Başlangıç/Standart/VIP, pakete geçiş, hak kullanımı, aboneliğe hizmet ekleme | Hazır (ödeme demodur) |
+| Usta: Genel Bakış, işler, takvim, kabul/red, teklif, yapılan işler, tamamla, tekneler, profil | Hazır |
+| Yönetici: gösterge paneli, servis emirleri, usta atama, müşteriler, sistem yönetimi, raporlar | Hazır |
+| Push bildirimleri ve bildirim kutusu | Hazır (push APK'da; Expo Go'da yok) |
+| Marinalar: liste, harita, bana yakın · "Sorunu tarif edin" kategori önerisi | Hazır |
+| Google ile giriş, e-posta bildirimi, canlı mesajlaşma | Kapsam dışı |
 
 ## Notlar
 
-- **API adresi** `.env` içindeki `EXPO_PUBLIC_API_URL`. Canlı sisteme yazılan her kayıt (tekne, talep, profil) gerçektir;
-  denerken belli bir deneme adı kullanın ve mümkünse silin.
-- **Önizleme modu:** Giriş ekranının altındaki "çevrimdışı önizleme" düğmeleri canlıya bağlanmadan ekranları gezdirir
+- **API adresi** `.env` içindeki `EXPO_PUBLIC_API_URL` (kendi backend'imizin adresi, ör. `http://192.168.1.102:3000`).
+  Sunum için gerçekçi veri: backend klasöründe `npm run demo:veri`.
+- **Önizleme modu:** Giriş ekranının altındaki "çevrimdışı önizleme" düğmeleri sunucuya bağlanmadan ekranları gezdirir
   (yalnız geliştirme derlemesinde görünür).
 - **Demo fiyat:** `.env` içinde `EXPO_PUBLIC_DEMO_KESIF_BEDELI` doluysa keşif bedeli yalnız ekranda o tutarla gösterilir,
   gerçek tahsilat değişmez ve detayda "Demo fiyatı" notu çıkar.
-- **Eksikler:** Google girişi için Google Cloud OAuth istemci kimlikleri, push bildirim için backend'de cihaz jetonu ucu
-  ve canlı mesajlaşma için backend desteği gerekir; bunlar mobil tarafta tek başına yapılamaz.
+- **Push bildirimi** Expo Go'da çalışmaz; APK ve Firebase/Expo kurulumu gerekir (bkz. EKIP_KURULUM_REHBERI.md).
+  Google ile giriş, e-posta bildirimi ve canlı mesajlaşma kapsam dışı bırakıldı.
 - Çalışma düzeni: `main`'e doğrudan değil, `feature/…` dalı ve pull request ile.
