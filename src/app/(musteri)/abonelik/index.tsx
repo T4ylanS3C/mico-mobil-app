@@ -139,7 +139,10 @@ function AktifAbonelik({ ab, tekneAdi, hizmetler }: { ab: TekneAboneligi; tekneA
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={yazi.govde}>{h.name}</Text>
-                <Text style={yazi.soluk}>{h.unitLabel}</Text>
+                <Text style={yazi.soluk}>
+                  {h.unitLabel}
+                  {h.isExtra && h.extraMonthlyPrice ? ` · ek hizmet +${paraYaz(h.extraMonthlyPrice)}/ay` : ""}
+                </Text>
               </View>
               {h.isUnlimited ? (
                 <Text style={styles.dahil}>Dahil</Text>

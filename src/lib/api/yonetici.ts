@@ -28,7 +28,15 @@ export const randevuKarari = (id: string, karar: "approve" | "reject", not?: str
 
 const json = (method: string, b: unknown) => ({ method, body: JSON.stringify(b) });
 
-export type HizmetGirdisi = { name: string; categoryId: string; description: string | null; basePrice: number | null; durationLabel: string | null; tags: string[] };
+export type HizmetGirdisi = {
+  name: string;
+  categoryId: string;
+  description: string | null;
+  basePrice: number | null;
+  durationLabel: string | null;
+  tags: string[];
+  requiresInspection: boolean;
+};
 export const yonetimHizmetleri = () => istek<YonetimHizmeti[]>("/api/admin/services");
 export const hizmetKaydet = (id: string | null, g: HizmetGirdisi) =>
   istek<YonetimHizmeti>(id ? `/api/admin/services/${id}` : "/api/admin/services", json(id ? "PUT" : "POST", g));
@@ -65,3 +73,15 @@ export const musteriEkle = (g: { fullName: string; phoneNumber: string; email: s
   istek<{ id: string }>("/api/admin/customers", json("POST", g));
 
 export const raporGetir = (tur: string) => istek<Rapor>(`/api/admin/reports/${tur}`);
+
+export type ServisEmriGirdisi = {
+  customerId: string;
+  boatId: string;
+  serviceCategoryId: string;
+  marinaId: string;
+  appointmentDate: string;
+  note: string | null;
+  isPriority: boolean;
+  technicianId: string | null;
+};
+export const servisEmriOlustur = (g: ServisEmriGirdisi) => istek<{ serviceRequestId: string; code: string }>("/api/admin/requests", json("POST", g));

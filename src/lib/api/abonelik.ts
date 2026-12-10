@@ -8,3 +8,7 @@ export const paketeGec = (tekneId: string, govde: { planSlug: string; cardHolder
   istek<TekneAboneligi>(`/api/boats/${tekneId}/subscription`, { method: "POST", body: JSON.stringify(govde) });
 
 export const aboneligiIptalEt = (tekneId: string) => istek<null>(`/api/boats/${tekneId}/subscription`, { method: "DELETE" });
+
+// "Aboneliğime ekle": hizmeti aktif aboneliğe yılda 2 hakla ekler; aylık ücret artar.
+export const aboneligeHizmetEkle = (tekneId: string, hizmetId: string) =>
+  istek<TekneAboneligi>(`/api/boats/${tekneId}/subscription/extras`, { method: "POST", body: JSON.stringify({ serviceId: hizmetId }) });

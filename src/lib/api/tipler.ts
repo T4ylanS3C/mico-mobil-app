@@ -19,6 +19,7 @@ export type Hizmet = {
   basePrice: number; // temsilidir, tahsil edilmez
   estimatedDurationLabel: string;
   tags: string[];
+  requiresInspection?: boolean;
 };
 
 // Tek hizmet (GET /api/services/{slug}): listeden farklı olarak açıklama ve kapsam gelir.
@@ -28,6 +29,7 @@ export type HizmetDetayi = Omit<Hizmet, "tags"> & {
   scopeItems: string[];
   tags: { value: string; weight: number }[];
   sampleQuestions: string[];
+  subscriptionAddOnMonthlyPrice?: number;
 };
 
 export type Sayfali<T> = {
@@ -170,7 +172,7 @@ export type TekneAboneligi = {
   periodEnd: string;
   monthlyPrice: number;
   plan: AbonelikPaketi;
-  allowances: (PaketHakki & { used: number; remaining: number | null })[];
+  allowances: (PaketHakki & { used: number; remaining: number | null; isExtra?: boolean; extraMonthlyPrice?: number | null })[];
 };
 
 export type AbonelikPaketiDetayi = AbonelikPaketi & {
@@ -501,6 +503,7 @@ export type YonetimHizmeti = {
   basePrice: number | null;
   durationLabel: string | null;
   tags: string[];
+  requiresInspection?: boolean;
   isActive: boolean;
 };
 

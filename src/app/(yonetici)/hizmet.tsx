@@ -6,6 +6,7 @@ import { Ekran } from "@/components/Ekran";
 import { GeriBasligi } from "@/components/GeriBasligi";
 import { KategoriCipleri } from "@/components/KategoriCipleri";
 import { MetinGirdisi } from "@/components/MetinGirdisi";
+import { TercihSatiri } from "@/components/TercihSatiri";
 import { VeriDurumu } from "@/components/VeriDurumu";
 import { kategorileriGetir } from "@/lib/api/katalog";
 import { hizmetKaydet, yonetimHizmetleri } from "@/lib/api/yonetici";
@@ -24,6 +25,7 @@ export default function HizmetFormu() {
   const [fiyat, setFiyat] = useState("");
   const [sure, setSure] = useState("");
   const [etiketler, setEtiketler] = useState("");
+  const [kesif, setKesif] = useState(true);
   const [hata, setHata] = useState<string | null>(null);
   const [yukleniyor, setYukleniyor] = useState(false);
   const [dolduruldu, setDolduruldu] = useState(false);
@@ -37,6 +39,7 @@ export default function HizmetFormu() {
     setFiyat(s.basePrice !== null ? String(s.basePrice) : "");
     setSure(s.durationLabel ?? "");
     setEtiketler(s.tags.join(", "));
+    setKesif(s.requiresInspection !== false);
     setDolduruldu(true);
   }, [id, hizmetler.veri, dolduruldu]);
 
@@ -54,6 +57,7 @@ export default function HizmetFormu() {
         basePrice: f,
         durationLabel: sure.trim() || null,
         tags: etiketler.split(",").map((x) => x.trim()).filter(Boolean),
+        requiresInspection: kesif,
       });
       router.back();
     } catch (e) {
@@ -82,6 +86,7 @@ export default function HizmetFormu() {
         </View>
       </View>
       <MetinGirdisi etiket="Etiketler (virgülle)" value={etiketler} onChangeText={setEtiketler} placeholder="filtre, yağ, periyodik bakım" />
+      <TercihSatiri baslik="Keşif ziyareti gerektirir" aciklama="Kapalıysa hizmet keşifsiz, doğrudan planlanır (ör. temizlik)." deger={kesif} degisti={setKesif} />
       {hata ? <Text style={styles.hata}>{hata}</Text> : null}
       <Dugme yazi="Kaydet" basildi={kaydet} yukleniyor={yukleniyor} pasif={ad.trim().length < 3} />
     </Ekran>

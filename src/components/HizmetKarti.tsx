@@ -30,6 +30,11 @@ export function HizmetKarti({ hizmet, kesifBedeli, simge, basildi }: Props) {
           </View>
         </View>
       </View>
+      {hizmet.requiresInspection !== false ? (
+        <Text style={styles.kesif}>⚠ Keşif ziyareti gerektirir</Text>
+      ) : (
+        <Text style={[styles.kesif, { color: renk.basari }]}>✓ Keşif gerekmez, doğrudan planlanır</Text>
+      )}
       <View style={styles.alt}>
         <Text style={yazi.soluk}>{hizmet.estimatedDurationLabel}</Text>
         {kesifBedeli !== null ? (
@@ -45,6 +50,7 @@ export function HizmetKarti({ hizmet, kesifBedeli, simge, basildi }: Props) {
 }
 
 const styles = StyleSheet.create({
+  kesif: { fontSize: 12, fontWeight: "700", color: "#B25E09" },
   kart: {
     backgroundColor: renk.kart,
     borderRadius: yaricap.md,

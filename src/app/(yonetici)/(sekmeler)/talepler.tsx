@@ -83,6 +83,7 @@ export default function ServisEmirleri() {
   return (
     <Ekran yenile={yenile}>
       <EkranBasligi baslik="Servis emirleri" altBaslik={talepler.veri ? `${talepler.veri.length} talep` : undefined} />
+      <Dugme yazi="+ Yeni servis emri" basildi={() => router.push("/(yonetici)/yeni-emir")} />
       <AramaKutusu deger={arama} degisti={setArama} ipucu="Müşteri, tekne, usta veya kod ara" />
       <KategoriCipleri cipler={SUZGECLER} secili={suzgec} sec={(id) => setSuzgec(id ?? "tumu")} />
 

@@ -145,6 +145,15 @@ export default function Yonetim() {
                   {us.openJobCount > 0 ? `${us.openJobCount} aktif iş` : "Müsait"}
                 </Text>
               </View>
+              {us.isActive ? (
+                <Pressable
+                  onPress={() => router.push({ pathname: "/(yonetici)/is-ata", params: { ustaId: us.id, ad: us.fullName ?? "" } })}
+                  style={[styles.kucukDugme, { backgroundColor: renk.birincilKoyu, alignSelf: "flex-start" }]}
+                  accessibilityRole="button"
+                >
+                  <Text style={{ color: "#fff", fontWeight: "700" }}>İş ata</Text>
+                </Pressable>
+              ) : null}
               <Eylemler
                 aktif={us.isActive}
                 duzenle={() => router.push({ pathname: "/(yonetici)/usta", params: { id: us.id } })}
