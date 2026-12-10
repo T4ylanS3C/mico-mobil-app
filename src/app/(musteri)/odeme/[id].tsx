@@ -116,7 +116,9 @@ export default function OdemeEkrani() {
                 {sonuc!.payment.cardBrand} •••• {sonuc!.payment.cardLast4} · {paraYaz(sonuc!.payment.amount)} (demo)
               </Text>
               <Text style={yazi.soluk}>Teklif onaylandı. Ustanız işe başladığında bildirim alacaksınız.</Text>
-              <Dugme yazi="İşe dön" basildi={() => router.back()} />
+              <View style={styles.tamGenislik}>
+                <Dugme yazi="İşe dön" basildi={() => router.back()} />
+              </View>
             </View>
           ) : dogrulamaBekliyor ? (
             <View style={styles.kutu}>
@@ -236,6 +238,7 @@ const styles = StyleSheet.create({
     gap: bosluk.md,
   },
   basari: { alignItems: "center" },
+  tamGenislik: { alignSelf: "stretch" },
   baslik: { fontSize: 17, fontWeight: "800", color: renk.metin },
   bolum: { fontSize: 12, fontWeight: "700", letterSpacing: 1, color: renk.metinSoluk },
   tutar: { fontSize: 28, fontWeight: "800", color: renk.metin },
