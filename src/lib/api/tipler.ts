@@ -292,6 +292,7 @@ export type TalepDetayi = TalepOzeti & {
   timeline: ZamanCizelgesiKaydi[];
   payment?: OdemeBilgisi | null;
   workItems?: YapilanIs[];
+  rating?: { rating: number; comment: string | null } | null;
 };
 
 export type YapilanIs = { id: string; text: string; loggedAt: string; authorName: string | null };
@@ -522,4 +523,37 @@ export type YonetimUstasi = {
   completedJobCount: number;
   rating: number | null;
   ratingCount: number;
+};
+
+export type YonetimMusterisi = {
+  id: string;
+  fullName: string | null;
+  phoneNumber: string | null;
+  email: string | null;
+  city: string | null;
+  memberSince: string;
+  isActive: boolean;
+  boats: {
+    id: string;
+    name: string;
+    model: string | null;
+    year: number | null;
+    engineHours: number | null;
+    marinaName: string | null;
+    lastServiceDate: string | null;
+    nextServiceDate: string | null;
+    planName: string;
+    status: "InService" | "Active" | "Passive";
+  }[];
+};
+
+export type UstaProfili = YonetimUstasi & {
+  recentRatings?: { rating: number; comment: string | null; customerName: string | null; at: string }[];
+};
+
+export type Rapor = {
+  title: string;
+  summary: string;
+  highlights: { label: string; value: string }[];
+  rows: { title: string; subtitle: string; value: string; tone: "good" | "warn" | "bad" | "neutral" }[];
 };

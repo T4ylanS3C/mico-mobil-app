@@ -14,6 +14,12 @@ import { useOdaktaYenile, useVeri } from "@/lib/useVeri";
 import { baslikYaziTipi, bosluk, renk, yaricap, yazi } from "@/theme";
 
 const DURUM_SIRASI: TalepDurumu[] = ["Requested", "Quoted", "Approved", "Started", "Completed", "Cancelled"];
+const RAPORLAR: { tur: string; ad: string; aciklama: string; simge: keyof typeof MaterialCommunityIcons.glyphMap }[] = [
+  { tur: "aylik", ad: "Aylık operasyon raporu", aciklama: "Servisler, gelir ve usta performansı", simge: "chart-bar" },
+  { tur: "bakim", ad: "Bakım önceliklendirme", aciklama: "Hangi teknelerin bakımı gecikmiş?", simge: "wrench-clock" },
+  { tur: "segment", ad: "Müşteri segmentasyonu", aciklama: "Abonelik ve aktivite bazlı", simge: "account-group-outline" },
+  { tur: "gelir", ad: "Gelir tahmini", aciklama: "Önümüzdeki 3 aylık projeksiyon", simge: "chart-line" },
+];
 const PAKET_RENGI = [renk.birincil, renk.mercanParlak, "#5B6CC9", "#E0A100", renk.metinSoluk];
 
 // Yönetici Gösterge Paneli: dikkat isteyenler, filo/müşteri/usta/gelir göstergeleri, servis durumu ve
@@ -82,6 +88,20 @@ export default function YoneticiPaneli() {
                   {p.revenueChangePercent}% geçen aya göre
                 </Text>
               ) : null}
+            </View>
+          </View>
+
+          <View style={styles.kart}>
+            <Text style={yazi.altBaslik}>Raporlama ve analiz</Text>
+            <Text style={yazi.soluk}>Filonuz için otomatik raporlar ve bakım öncelikleri</Text>
+            <View style={styles.raporlar}>
+              {RAPORLAR.map((r) => (
+                <Pressable key={r.tur} style={styles.rapor} onPress={() => router.push({ pathname: "/(yonetici)/rapor/[tur]", params: { tur: r.tur } })}>
+                  <MaterialCommunityIcons name={r.simge} size={22} color={renk.birincil} />
+                  <Text style={[yazi.govde, { fontWeight: "700" }]}>{r.ad}</Text>
+                  <Text style={[yazi.soluk, { fontSize: 12 }]}>{r.aciklama}</Text>
+                </Pressable>
+              ))}
             </View>
           </View>
 
@@ -197,4 +217,6 @@ const styles = StyleSheet.create({
   hareket: { flexDirection: "row", alignItems: "center", gap: bosluk.md, borderTopWidth: 1, borderTopColor: renk.kenarlik, paddingTop: bosluk.md },
   nokta: { width: 10, height: 10, borderRadius: 5 },
   tutar: { fontWeight: "800", color: renk.metin },
+  raporlar: { flexDirection: "row", flexWrap: "wrap", gap: bosluk.sm },
+  rapor: { flexBasis: "47%", flexGrow: 1, backgroundColor: renk.arkaplan, borderRadius: yaricap.sm, padding: bosluk.md, gap: 4 },
 });

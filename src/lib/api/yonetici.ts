@@ -1,5 +1,5 @@
 import { istek } from "./client";
-import type { RandevuIstegi, TalepDurumu, YonetimHizmeti, YonetimPaketi, YonetimUstasi, YoneticiPanel, YoneticiTalebi, YoneticiUsta } from "./tipler";
+import type { Rapor, RandevuIstegi, TalepDurumu, YonetimHizmeti, YonetimMusterisi, YonetimPaketi, YonetimUstasi, YoneticiPanel, YoneticiTalebi, YoneticiUsta } from "./tipler";
 
 const govde = (b?: unknown) => ({ method: "POST", body: JSON.stringify(b ?? {}) });
 
@@ -59,3 +59,9 @@ export const yonetimUstalari = () => istek<YonetimUstasi[]>("/api/admin/technici
 export const ustaKaydet = (id: string | null, g: UstaGirdisi) =>
   istek<YonetimUstasi>(id ? `/api/admin/technicians/${id}` : "/api/admin/technicians", json(id ? "PUT" : "POST", g));
 export const ustaDurumu = (id: string, aktif: boolean) => istek<unknown>(`/api/admin/technicians/${id}/active`, json("POST", { isActive: aktif }));
+
+export const yonetimMusterileri = () => istek<YonetimMusterisi[]>("/api/admin/customers");
+export const musteriEkle = (g: { fullName: string; phoneNumber: string; email: string | null }) =>
+  istek<{ id: string }>("/api/admin/customers", json("POST", g));
+
+export const raporGetir = (tur: string) => istek<Rapor>(`/api/admin/reports/${tur}`);

@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Dugme } from "@/components/Dugme";
 import { Ekran } from "@/components/Ekran";
 import { GeriBasligi } from "@/components/GeriBasligi";
+import { Degerlendirme } from "@/components/Degerlendirme";
 import { IsOzeti } from "@/components/IsOzeti";
 import { MetinGirdisi } from "@/components/MetinGirdisi";
 import { RandevuDegisikligi } from "@/components/RandevuDegisikligi";
@@ -71,6 +72,7 @@ export default function IsDetayi() {
 
       {t ? (
         <>
+          <Degerlendirme talep={t} yenile={is.yenile} />
           <IsOzeti talep={t} />
           <RandevuDegisikligi talep={t} yenile={is.yenile} />
 

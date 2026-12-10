@@ -1,6 +1,7 @@
 import { ProfilEkrani } from "@/components/ProfilEkrani";
+import { UstaProfilKarti } from "@/components/UstaProfilKarti";
 
-// Usta profilinin ek alanları (unvan, uzmanlık) ileride eklenecek; şimdilik ortak profil ekranı.
+// Usta profili: ortak profil ekranı + usta kartı (istatistik, müsaitlik, uzmanlık, sertifikalar).
 export default function UstaProfil() {
-  return <ProfilEkrani />;
+  return <ProfilEkrani ek={<UstaProfilKarti />} />;
 }

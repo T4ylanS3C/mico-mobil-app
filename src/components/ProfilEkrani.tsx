@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -22,7 +23,7 @@ const diller = [
 
 // Profil: ad soyad ve bildirim tercihleri (GET/PUT /api/users/me). Değişiklikler otomatik kaydedilir.
 // Müşteri ve usta akışında aynı ekran kullanılır.
-export function ProfilEkrani() {
+export function ProfilEkrani({ ek }: { ek?: ReactNode } = {}) {
   const { kullanici, cikisYap } = useOturum();
   const router = useRouter();
   const onizleme = kullanici?.id === "onizleme";
@@ -103,6 +104,8 @@ export function ProfilEkrani() {
               </Text>
             </View>
           </View>
+
+          {ek}
 
           {!profil.fullName ? (
             <View style={styles.uyari}>
