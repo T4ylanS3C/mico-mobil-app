@@ -37,7 +37,9 @@ Notlar:
 - Expo Go, projeyi açmak için ücretsiz bir Expo hesabı ister: expo.dev'de hesap açın, telefonda Expo Go'ya ve bilgisayarda `npx.cmd expo login --browser` ile giriş yapın.
 - Giriş ekranının altındaki "çevrimdışı önizleme" düğmeleri sunucuya bağlanmadan ekranları gezmenizi sağlar.
 - Uygulama kendi backend'imize bağlanır (`mico-usta-backend`). Önce backend'i çalıştırın, sonra `.env` içindeki
-  `EXPO_PUBLIC_API_URL` adresini kontrol edin. Test hesapları: `0500 000 00 01` müşteri, `0500 000 00 02` usta.
+  `EXPO_PUBLIC_API_URL` adresini kontrol edin. Test hesapları: `0500 000 00 01` müşteri, `0500 000 00 02` usta,
+  `0500 000 00 03` yönetici. Sunum için gerçekçi veri: backend klasöründe `npm.cmd run demo:veri` (giriş numaraları
+  backend README'de; ör. `0532 111 22 33` tekne sahibi Ahmet, `0532 444 55 66` usta Kemal).
 
 ## Uygulamayı açmanın üç yolu
 

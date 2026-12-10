@@ -31,11 +31,11 @@ istemcidir; yeni backend yazılmamıştır. Mobilde iki rol desteklenir: **tekne
 |---|---|---|
 | Rol bazlı giriş ve yetkilendirme | Tamamlandı | Telefon + SMS kodu; müşteri ve usta ayrı akış |
 | Tekne karnesi (tekne, motor saati, bakım, gider) | Tamamlandı | Servis kayıtları ve giderler elle de eklenebilir |
-| Hizmet talebi ve paket yönetimi | Kısmen | Talep tamam; abonelik başvurusu web’de |
+| Hizmet talebi ve paket yönetimi | Tamamlandı | Tekneye paket (demo ödeme), hak kullanımı, paket hakkından talep; yönetici paket fiyatı ve haklarını düzenler |
 | Keşif → teklif → onay → hizmet → rapor akışı | Tamamlandı | Teklif onayı demo kart ödemesiyle (3D Secure adımı dahil) yapılır |
 | Usta görevleri, servis formu, fotoğraflı rapor | Tamamlandı | Canlıda usta senaryosu denenecek [sonuç] |
 | Bildirim altyapısı | Tamamlandı | Uygulama içi bildirim kutusu ve push bildirimi (APK’da; Expo Go push almaz) |
-| İki aşamalı ödeme (keşif ve hizmet bedeli) | Kısmen | Hizmet bedeli demo kartla ödenir; keşif ücretsiz, gerçek ödeme kuruluşu entegrasyonu yok |
+| İki aşamalı ödeme (keşif ve hizmet bedeli) | Kısmen | Hizmet bedeli ve abonelik demo kartla ödenir; keşif ücretsiz, gerçek ödeme kuruluşu entegrasyonu yok |
 | Yapay zekâ destekli tanı asistanı | Kısmen | Backend’in kategori öneri ucu kullanıldı; arıza analizi değil |
 
 Canlı mesajlaşma, e-posta bildirimi ve Google ile giriş kapsam dışı bırakılmıştır. Kart ödemesi, ödeme kuruluşu sözleşmesi gerektirdiğinden demo olarak gerçekleştirilmiştir.

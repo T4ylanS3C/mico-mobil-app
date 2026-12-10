@@ -3,8 +3,8 @@
 Başarı kriteri: keşif → teklif → onay → hizmet → rapor akışı en az 20 senaryoda hatasız tamamlanmalı. Aşağıdaki liste
 bu akışı ve çevresini kapsar. Her senaryonun yanına sonucu (✅ geçti / ❌ kaldı) ve tarihi yazın.
 
-> Uygulama artık kendi backend'imize bağlı (`mico-usta-backend`). Deneme kayıtlarına "TEST" adı verin. Teklif onayı
-> kart ödemesi olmadan yapılır.
+> Uygulama kendi backend'imize bağlı (`mico-usta-backend`). Deneme kayıtlarına "TEST" adı verin. Teklif onayı demo
+> kart ödemesiyle yapılır (yalnız test kartları).
 >
 > **10.12.2026 sonucu: 22/22 geçti.** Senaryolar uygulamanın web sürümünde (localhost:8081), boş bir veritabanında,
 > gerçek tıklamalarla otomatik koşturuldu. Betikler: [scripts/senaryo-testi](scripts/senaryo-testi/README.md),
@@ -13,10 +13,10 @@ bu akışı ve çevresini kapsar. Her senaryonun yanına sonucu (✅ geçti / �
 
 | # | Rol | Senaryo | Beklenen sonuç | Sonuç |
 |---|---|---|---|---|
-| 1 | Müşteri | Telefon numarasıyla kod isteyip girişi doğrula | Müşteri akışı (Keşfet) açılır | ✅ 10.12 web |
+| 1 | Müşteri | Telefon numarasıyla kod isteyip girişi doğrula | Müşteri akışı (Özet) açılır | ✅ 11.12 web |
 | 2 | Müşteri | Hatalı kod gir | Anlaşılır hata mesajı, giriş olmaz | ✅ 10.12 web — "Doğrulama kodu hatalı." |
 | 3 | Müşteri | Uygulamayı kapatıp yeniden aç | Yeniden giriş istenmez, oturum geri gelir | ✅ 10.12 web (sayfa yenileme) — telefonda da denenecek |
-| 4 | Müşteri | Keşfet'te bir kategoriye bas | Hizmetler o kategori seçili açılır | ✅ 10.12 web |
+| 4 | Müşteri | Hizmetler'de bir kategoriye bas | Yalnız o kategorinin hizmetleri listelenir | ✅ 11.12 web |
 | 5 | Müşteri | Hizmetlerde "dümen" ara | Dümen hizmeti listelenir (Türkçe karakter olmadan da) | ✅ 10.12 web — "dumen" → Hidrolik Dümen Servisi |
 | 6 | Müşteri | Bir hizmetin detayını aç | Açıklama, kapsam, süre, keşif bedeli görünür | ✅ 10.12 web |
 | 7 | Müşteri | Tekne ekle (fotoğraflı) | Teknelerim'de görünür, fotoğraf küçük resimde çıkar | ✅ 10.12 web |
@@ -26,7 +26,7 @@ bu akışı ve çevresini kapsar. Her senaryonun yanına sonucu (✅ geçti / �
 | 11 | Müşteri | "Sorunu tarif edin" ile kategori öner | Öneri listesi gelir, öneriye basınca talep formu açılır | ✅ 10.12 web — akü/marş → Elektrik ve Elektronik |
 | 12 | Müşteri | Profilde ad ve bildirim tercihini değiştir | "Kaydedildi", yeniden açınca kalıcı | ✅ 10.12 web (ilk koşuda ❌, düzeltildi) |
 | 13 | Müşteri | Marinalarda "Bana yakın" dene | Yakından uzağa sıralı, km görünür | ✅ 10.12 web — Tuzla'dan Viaport 1 km |
-| 14 | Usta | Usta hesabıyla giriş | Usta akışı (İşlerim) açılır | ✅ 10.12 web |
+| 14 | Usta | Usta hesabıyla giriş | Usta Genel Bakış açılır, İşlerim'de atanan işler görünür | ✅ 11.12 web |
 | 15 | Usta | Atanan işi kabul et | İş "kabul bekliyor" etiketinden çıkar | ✅ 10.12 web |
 | 16 | Usta | Keşif sonrası fiyat teklifi ver (fotoğraflı) | Durum "Teklif verildi", müşteride teklif görünür | ✅ 10.12 web — 15.000 + KDV = ₺18.000 |
 | 17 | Müşteri | Gelen teklifi reddet (neden yaz) | Durum "İptal edildi", neden süreçte görünür | ✅ 10.12 web |
@@ -35,6 +35,23 @@ bu akışı ve çevresini kapsar. Her senaryonun yanına sonucu (✅ geçti / �
 | 20 | Usta | İşi tamamla (servis raporu ile) | Durum "Tamamlandı", müşteri geçmişte görür | ✅ 10.12 web |
 | 21 | İkisi | Bildirim kutusu ve zil rozeti | Yeni gelişmede rozet artar, okununca azalır | ✅ 10.12 web — rozet arttı, okununca azaldı |
 | 22 | Müşteri | Hizmet listesini internet kapalıyken aç | "Yüklenemedi" ve "Tekrar dene" | ✅ 10.12 web — Türkçe bağlantı mesajı + Tekrar dene |
+
+### Prototipten eklenen özellikler (11.12.2026)
+
+Aşağıdakiler Figma prototipine göre eklendi. Backend tarafı `npm run test:akis` ile (145 kontrol), ekranlar web'de
+gerçek tıklamalarla denendi. Telefonda da bir kez denenmeli.
+
+| # | Rol | Senaryo | Beklenen sonuç |
+|---|---|---|---|
+| 23 | Müşteri | Özet sayfasında motor saatini güncelle | Göstergede yeni saat, karnede yeni kayıt |
+| 24 | Müşteri | Abonelik > Miço Standart > Bu pakete geç (4242 kartı) | "Paketiniz aktif", paket hakları ve karnede abonelik gideri |
+| 25 | Müşteri | Paketteki bir kategoride "Paket hakkımdan kullan" ile talep aç | Hak kullanımı 1 artar; usta 0 ₺ teklif verince ödemesiz onay |
+| 26 | Usta | İş sürerken "Yapılanlara ekle" ile 2 madde ekle, işi tamamla | Müşteride tikli liste; karnede maddeler, parçalar ve teknisyen notu |
+| 27 | Müşteri | Tamamlanan işe 5 yıldız ver | Usta profilinde ve Genel Bakış'ta puan görünür |
+| 28 | Yönetici | Yönetici numarasıyla giriş, Emirler > Ustası yok > usta ata | Usta bildirim alır, talep "Usta kabulü bekleniyor" olur |
+| 29 | Yönetici | Yönetim > Usta ekle, yeni numarayla giriş yap | Usta akışı açılır |
+| 30 | Yönetici | Panel > Bakım önceliklendirme raporu | Tekneler gecikme durumuna göre sıralı |
+| 31 | Müşteri | Karne > PDF raporunu oluştur | Telefonda PDF paylaşımı, web'de yazdır penceresi |
 
 ### Koşum sırasında bulunan ve düzeltilen hatalar (10.12.2026)
 

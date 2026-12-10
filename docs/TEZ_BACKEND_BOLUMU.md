@@ -145,16 +145,41 @@ Yönetici rolündeki kullanıcılar için backend'in `/panel` adresinden sunulan
 süzme, usta atama, randevu değişikliği onayı/reddi ve talep ayrıntısı (zaman çizelgesi, fotoğraflar, ekip içi notlar)
 bulunur. Panel aynı API'yi kullandığı için ayrı bir backend gerektirmez.
 
+Prototip değerlendirmesinden sonra yönetici işlemleri mobil uygulamaya da taşınmıştır. Yönetici rolüyle giriş yapan
+kullanıcı mobilde gösterge paneli (tekne, müşteri, usta ve gelir sayıları; servis durumu ve abonelik dağılımı; son
+hareketler), servis emirleri (süzme, arama, usta atama, randevu kararı), tekneler ve müşteriler (son ve sonraki bakım,
+paket, durum) ve sistem yönetimi (hizmet ekleme ve pasif yapma, paket fiyatı ve hakları, usta ekleme ve pasif yapma)
+ekranlarını kullanır. Yeni eklenen usta, kayıtlı telefon numarasıyla SMS koduyla hemen giriş yapabilir.
+
+## X.8.1 Abonelik ve paket hakları
+
+Miço Usta'nın abonelik modeli (Başlangıç, Standart, VIP) tekne başına uygulanmıştır. Her paket adlı haklardan oluşur
+(ör. "Motor Yağ Bakımı · 2 kez/yıl"); hakların bir kısmı bir hizmet kategorisine bağlıdır. Tekne sahibi pakete geçerken
+ilk ayın bedelini demo kartla öder ve tutar tekne karnesine "Abonelik" gideri olarak işlenir. Hizmet talebi açarken
+kategoride kalan hakkı varsa "Paket hakkımdan kullan" seçeneği sunulur; böyle açılan işte usta 0 ₺ teklif verebilir ve
+müşteri ödeme yapmadan onaylar. Hak kullanımı, abonelik yılının başından bu yana paket hakkından açılmış ve iptal
+edilmemiş talepler sayılarak hesaplanır; bu sayede ayrı bir sayaç tutulmaz ve iptal edilen talep hakkı geri verir.
+
+## X.8.2 Otomatik raporlar
+
+Prototipteki "AI raporlama" bölümü, ücretli bir dil modeli API'si gerektirmemesi için gerçek verilerden hesaplanan dört
+rapor olarak gerçekleştirilmiştir: aylık operasyon raporu (yeni ve tamamlanan işler, hizmet ve abonelik geliri, usta
+bazında iş ve puan), bakım önceliklendirme (son servis tarihinden itibaren 6 aylık bakım aralığına göre gecikme),
+müşteri segmentasyonu (abonelik ve son 90 gündeki talep hareketine göre) ve 3 aylık gelir tahmini (aktif abonelikler ve
+son 3 ayın ortalama hizmet tahsilatı). Tüm raporlar aynı yapıda (özet cümlesi, öne çıkan sayılar, satır dökümü)
+döndüğü için mobilde tek bir ekranla gösterilir.
+
 ## X.9 Test
 
-- **Uçtan uca akış testi** (`npm run test:akis`): çalışan backend'e gerçek HTTP istekleri gönderen 103 kontrolden
+- **Uçtan uca akış testi** (`npm run test:akis`): çalışan backend'e gerçek HTTP istekleri gönderen 145 kontrolden
   oluşur. Müşteri, usta ve yönetici olarak giriş yapılır. Talep oluşturma, bildirim ve sayaç, takvim, randevu
   değişikliği (oluşturma, ikinci isteğin engellenmesi, geri çekme, geçmiş gün kontrolü, yönetici onayı), usta ataması,
   kabul ve red, teklif, onay, işin başlatılması, fotoğraflı ve ekip içi notlar, raporla tamamlama ve tekne karnesine
   yansıma, geri çekme, teklif reddi ile yetki kontrolleri (401, 403, 404) sınanır. Test boş bir veritabanına şemanın
   kurulmasından sonra da çalıştırılmış ve tüm kontrolleri geçmiştir. Demo ödeme (test kartları, gerçek kart reddi,
   3D Secure, banka reddi, çift ödeme) ve push (jeton kaydı, sahte push sunucusuna gönderim, tercih kapalıyken
-  gönderilmemesi) kontrolleriyle birlikte toplam 103 kontrol vardır.
+  gönderilmemesi), abonelik ve paket hakkı, yapılan işler, değerlendirme, yönetici paneli, sistem yönetimi, raporlar
+  ve usta profili kontrolleriyle birlikte toplam 145 kontrol vardır.
 - **Mobil birim testleri:** 39 test (API istemcisi, token yenileme, yardımcı fonksiyonlar).
 - **Kullanıcı testi (SUS):** [katılımcı sayısı, puan ve yorum eklenecek]
 
@@ -171,4 +196,5 @@ dosyalarıyla otomatik kurulur. Sunum için seçilen ortam: [ekip kararı: VPS /
 - Fotoğraflar sunucunun diskinde tutulur; ölçeklenme için bulut depolamaya geçilmesi gerekir.
 - E-posta bildirimi, Google ile giriş ve canlı mesajlaşma kapsam dışıdır. Push bildirimi Expo Go'da çalışmaz;
   ayrı derlenmiş uygulama (APK) gerekir.
-- Abonelik planları örnek veridir; Miço Usta'nın gerçek paketleriyle değiştirilmelidir.
+- Abonelik paket fiyatları prototipteki örnek değerlerdir; gerçek fiyatlar yönetim ekranından güncellenir.
+- Seyir kaydı (sefer sayısı, mil) prototipte gösterilmiş ancak veri tutulmadığı için uygulanmamıştır.

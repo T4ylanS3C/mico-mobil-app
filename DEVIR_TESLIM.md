@@ -9,12 +9,14 @@ belgelere geç. Bu belge diğerlerini tekrar etmez, yalnızca yol gösterir.
 - **Backend:** Danışman yönlendirmesiyle **kendi backend'imize** geçildi: Node.js + Express + TypeScript + PostgreSQL,
   ayrı depo [mico-usta-backend](https://github.com/Merve3e/mico-usta-backend). Kurulum, uçlar ve yönetici paneli için
   o deponun `README.md` dosyasına bakın. Canlı Miço Usta API'si (.NET) artık yalnızca karşılaştırma için.
-- **Durum (10.12.2026):**
-  - Müşteri, usta ve operasyon (yönetici) akışları kendi backend'imizde uçtan uca çalışıyor: talep → usta ataması →
-    teklif → onay → iş günlüğü → tamamlama → tekne karnesi. Takvim, randevu değişikliği, bildirimler, fotoğraf
-    yükleme, kategori önerisi ve abonelik planları da çalışıyor.
-  - Mobil: 39 birim testi geçiyor, `tsc` temiz. Backend: `npm run test:akis` ile 86 kontrollük uçtan uca test.
-  - Yönetici işlemleri (usta atama, randevu onayı) tarayıcıdan: `http://BACKEND_ADRESI:3000/panel`.
+- **Durum (11.12.2026):**
+  - Üç rol de mobilde: **tekne sahibi** (Özet, hizmetler, işler, tekneler ve karne, abonelik), **usta** (Genel Bakış,
+    takvim, işler, atanmış tekneler, profil) ve **yönetici** (gösterge paneli, servis emirleri, müşteriler, sistem
+    yönetimi, otomatik raporlar). Ekranlar Figma prototipine göre, kendi görünümümüzle (antrasit, kum, mercan) yapıldı.
+  - Akış: talep → usta ataması → teklif → demo kart ödemesi ya da paket hakkı → iş (yapılan işler listesi) →
+    tamamlama → tekne karnesi → değerlendirme. Abonelik (Miço Başlangıç/Standart/VIP), push bildirimi, PDF tekne raporu.
+  - Mobil: 39 birim testi, `tsc` temiz. Backend: `npm run test:akis` ile 145 kontrol. Sunum verisi: `npm run demo:veri`.
+  - Web paneli (`http://BACKEND_ADRESI:3000/panel`) de çalışmaya devam ediyor; aynı işler artık mobilde de var.
   - Uygulama üç yoldan açılır: bilgisayarda tarayıcı (`npx expo start --web` → localhost:8081), telefonda Expo Go,
     Android emülatörü. Gerçek simgeli APK için `eas build -p android --profile preview`.
     Ayrıntılar: [EKIP_KURULUM_REHBERI.md → Uygulamayı açmanın üç yolu](EKIP_KURULUM_REHBERI.md#uygulamayı-açmanın-üç-yolu).
@@ -80,7 +82,7 @@ Dağılım [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)'deki sorumluluk alanlarına g�
 - [x] ~~Usta akışını canlıda uçtan uca dene~~ (kendi backend'de yapıldı; telefonda yeniden denenmeli): atama kabul → teklif → başlat → fotoğraflı günlük → tamamla. Bunun için bir test
       ustası hesabı ve atanmış iş gerekir. Hatalar için issue aç veya düzelt.
 - [x] Uygulama simgesi ve açılış ekranı (öneri: antrasit zemin, turkuaz çapa; gerçek logo gelirse değiştirilir).
-- [ ] Ekranları Figma prototipiyle karşılaştırıp görsel farkları düzelt (Fatma ile birlikte).
+- [x] Ekranları Figma prototipiyle karşılaştır: eksik ekranlar eklendi (Özet, Genel Bakış, abonelik, yönetici ekranları). Telefonda son bir göz kontrolü yapılmalı.
 - [x] Boş durum ve hata metinlerini gözden geçir (bağlantı hataları artık Türkçe, istekler 20 sn'de zaman aşımına uğrar).
 
 ### Fatma Merve Şengün (tasarım, bildirim, ödeme, doküman)
@@ -99,8 +101,8 @@ Dağılım [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)'deki sorumluluk alanlarına g�
 - [x] Kendi backend kararı: verildi, Node.js + PostgreSQL backend kuruldu.
 
 ### İsteğe bağlı geliştirmeler
-- Servis raporu için yapay zekâ taslağı ve sesli not (usta tarafı).
-- Abonelik başvurusunu mobilden yapma (şu an web'de).
+- Yapay zekâ sohbet asistanı (raporlar şu an yapay zekâsız, gerçek verilerden hesaplanıyor; API anahtarı ücretli).
+- Seyir kaydı (sefer, mil) — prototipte var, uygulamada veri tutulmuyor.
 - TestFlight ile iPhone'a dağıtım (Apple geliştirici hesabı gerekir).
 
 ## 6. Bilinen sorunlar ve sınırlar

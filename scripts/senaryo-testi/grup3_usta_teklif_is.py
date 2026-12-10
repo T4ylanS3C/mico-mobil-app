@@ -32,9 +32,11 @@ async def main():
         # 14
         kod = await giris(u, "0500 000 00 02")
         await u.fill("input[placeholder='123456']", kod["k"]); await tikla(u, "Giriş yap")
+        genel = await var_mi(u, "sahaya hazırsın", 15000)
+        await tikla(u, "İşlerim"); await bekle(u, 2500)
         ok = await var_mi(u, "Size atanan işler", 15000)
         t = await metin(u)
-        kaydet(14, ok and "Kabulünüzü bekliyor" in t, "Usta akışı (İşlerim) açıldı, 2 atanmış iş \"Kabulünüzü bekliyor\"")
+        kaydet(14, genel and ok and t.count("Kabulünüzü bekliyor") >= 2, "Usta Genel Bakış açıldı; İşlerim'de 2 atanmış iş \"Kabulünüzü bekliyor\"")
         await u.screenshot(path=os.path.join(CIKTI, "14.png"))
 
 
@@ -44,8 +46,10 @@ async def main():
         t = await metin(u)
         ok = "Fiyat teklifi ver" in t and "Bu iş size atandı" not in t
         await u.go_back(); await bekle(u, 2500)
-        t2 = await metin(u)
-        ok = ok and t2.count("Kabulünüzü bekliyor") == 1
+        # Yalnız ekrandaki (görünür sekmedeki) "Kabulünüzü bekliyor" yazıları sayılır; arka plandaki Genel sekmesi hariç.
+        gorunur = await u.get_by_text("Kabulünüzü bekliyor").evaluate_all(
+            "els => els.filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.left < innerWidth && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[aria-hidden=\"true\"]'); }).length")
+        ok = ok and gorunur == 1
         kaydet(15, ok, "Kabul sonrası \"Fiyat teklifi ver\" açıldı; listede yalnız diğer iş kabul bekliyor")
         await u.screenshot(path=os.path.join(CIKTI, "15.png"))
 
@@ -69,7 +73,7 @@ async def main():
         # müşteri girişi (API girişinden 60 sn sonra)
         kod = await giris(m, "0500 000 00 01")
         await m.fill("input[placeholder='123456']", kod["k"]); await tikla(m, "Giriş yap")
-        await var_mi(m, "Hoş geldiniz", 15000)
+        await var_mi(m, "TEKNE SAHİBİ", 15000)
         zil_once = await zil(m)
         await islerim(m)
         await m.screenshot(path=os.path.join(CIKTI, "m-islerim.png"))
@@ -142,7 +146,7 @@ async def main():
         tu = await metin(u)
         await m.wait_for_timeout(6000)
         await m.go_back(); await bekle(m, 1500)
-        await tikla(m, "Geçmiş"); await bekle(m, 2500)
+        await tikla(m, "Geçmiş", tam=False); await bekle(m, 2500)
         tm = await metin(m)
         kaydet(20, "Tamamlandı" in tu and "Makine" in tm and "Tamamlandı" in tm, "Durum \"Tamamlandı\"; müşteri İşlerim > Geçmiş'te görüyor")
         await m.screenshot(path=os.path.join(CIKTI, "20.png"))

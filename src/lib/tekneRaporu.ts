@@ -83,7 +83,20 @@ ${
 </body></html>`;
 
   if (Platform.OS === "web") {
-    await Print.printAsync({ html });
+    // expo-print web'de yalnız mevcut sayfayı yazdırır; raporu gizli bir çerçevede açıp onu yazdırıyoruz.
+    const eski = document.getElementById("tekne-raporu");
+    eski?.remove();
+    const cerceve = document.createElement("iframe");
+    cerceve.id = "tekne-raporu";
+    cerceve.setAttribute("aria-hidden", "true");
+    Object.assign(cerceve.style, { position: "fixed", right: "0", bottom: "0", width: "0", height: "0", border: "0" });
+    document.body.appendChild(cerceve);
+    const belge = cerceve.contentWindow?.document;
+    if (!belge) throw new Error("Rapor penceresi açılamadı.");
+    belge.open();
+    belge.write(html);
+    belge.close();
+    setTimeout(() => cerceve.contentWindow?.print(), 300);
     return;
   }
   const { uri } = await Print.printToFileAsync({ html });

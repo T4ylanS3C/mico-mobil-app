@@ -16,7 +16,7 @@ async def main():
         dialog_kur(pg, cevaplar)
         kod = await giris(pg, "+905000000001")
         await pg.fill("input[placeholder='123456']", kod["k"]); await tikla(pg, "Giriş yap")
-        await var_mi(pg, "Hoş geldiniz", 15000)
+        await var_mi(pg, "TEKNE SAHİBİ", 15000)
 
         # 9: tekne yokken talep
         await pg.locator("a[href*='hizmetler']").first.click(); await bekle(pg, 2000)

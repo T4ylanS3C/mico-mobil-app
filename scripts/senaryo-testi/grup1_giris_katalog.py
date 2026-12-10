@@ -21,16 +21,17 @@ async def main():
         # 1: doğru kod
         await pg.fill("input[placeholder='123456']", kod["k"])
         await tikla(pg, "Giriş yap")
-        ok = await var_mi(pg, "Hoş geldiniz", 15000)
-        kaydet(1, ok, "Keşfet ekranı açıldı" if ok else (await metin(pg))[:150])
+        ok = await var_mi(pg, "TEKNE SAHİBİ", 15000)
+        kaydet(1, ok, "Özet (ana sayfa) açıldı" if ok else (await metin(pg))[:150])
         await pg.screenshot(path=os.path.join(CIKTI, "01.png"))
 
         # 3: sayfayı yenile → oturum geri gelir
         await pg.reload(wait_until="networkidle")
-        ok = await var_mi(pg, "Hoş geldiniz", 15000)
+        ok = await var_mi(pg, "TEKNE SAHİBİ", 15000)
         kaydet(3, ok, "Sayfa yenilendi, yeniden giriş istenmedi" if ok else (await metin(pg))[:150])
 
-        # 4: kategoriye bas
+        # 4: Hizmetler sekmesinde kategoriye bas
+        await tikla(pg, "Hizmetler"); await bekle(pg, 2500)
         await tikla(pg, "Makine"); await bekle(pg, 2500)
         t = await metin(pg)
         ok = "Motor Periyodik Bakımı" in t and "Zehirli Boya" not in t
