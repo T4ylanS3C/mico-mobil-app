@@ -4,37 +4,65 @@ import type { TalepOzeti } from "@/lib/api/tipler";
 import { paraYaz } from "@/lib/metin";
 import { gunYaz } from "@/lib/tarih";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
-import { DurumRozeti } from "./DurumRozeti";
+import { AcilRozeti, DurumRozeti } from "./DurumRozeti";
 
-// İşlerim listesindeki talep kartı: hizmet, kod, durum, tekne/marina, randevu günü, usta, teklif.
-export function TalepKarti({ talep, basildi }: { talep: TalepOzeti; basildi: () => void }) {
+const saatYaz = (iso: string) =>
+  new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }).format(new Date(iso));
+
+// İşlerim listesindeki talep kartı: durum ve acil etiketi, hizmet, tekne · marina, motor saati / başlangıç / bitiş
+// şeridi, randevu günü ve talep kodu. Usta görünümünde müşteri adı, müşteri görünümünde usta ve teklif gösterilir.
+export function TalepKarti({ talep, basildi, usta }: { talep: TalepOzeti; basildi: () => void; usta?: boolean }) {
   const yer = [talep.boatNameSnapshot, talep.marinaNameSnapshot].filter(Boolean).join(" · ");
+  const kabulBekliyor = !!talep.assignmentPendingUntil;
+  const seritGoster = talep.boatEngineHours != null || talep.startedAt || talep.completedAt;
   return (
-    <Pressable onPress={basildi} style={({ pressed }) => [styles.kart, pressed && { opacity: 0.7 }]}>
-      <View style={styles.ust}>
-        <Text style={[yazi.altBaslik, { flex: 1 }]}>{talep.serviceNameSnapshot}</Text>
-        <DurumRozeti durum={talep.status} />
+    <Pressable onPress={basildi} style={({ pressed }) => [styles.kart, pressed && { opacity: 0.75 }]} accessibilityRole="button">
+      <View style={styles.rozetler}>
+        <DurumRozeti durum={talep.status} yazi={kabulBekliyor ? "Yeni atandı" : undefined} />
+        {talep.isPriority ? <AcilRozeti /> : null}
+        <View style={{ flex: 1 }} />
+        <MaterialCommunityIcons name="chevron-right" size={22} color={renk.metinSoluk} />
       </View>
-      <Text style={yazi.soluk}>{talep.code}</Text>
-      {talep.assignmentPendingUntil ? <Text style={styles.bekliyor}>Kabulünüzü bekliyor</Text> : null}
-      {yer ? (
-        <View style={styles.satir}>
-          <MaterialCommunityIcons name="sail-boat" size={16} color={renk.metinSoluk} />
-          <Text style={yazi.soluk}>{yer}</Text>
+      <Text style={yazi.altBaslik}>{talep.serviceNameSnapshot}</Text>
+      {yer ? <Text style={yazi.soluk}>{yer}</Text> : null}
+      {usta && talep.customerName ? <Text style={yazi.soluk}>Müşteri: {talep.customerName}</Text> : null}
+      {kabulBekliyor ? <Text style={styles.bekliyor}>Kabulünüzü bekliyor</Text> : null}
+
+      {seritGoster ? (
+        <View style={styles.serit}>
+          <Bilgi etiket="Motor" deger={talep.boatEngineHours != null ? `${talep.boatEngineHours.toLocaleString("tr-TR")} sa` : "—"} />
+          <Bilgi etiket="Başlangıç" deger={talep.startedAt ? saatYaz(talep.startedAt) : "Başlamadı"} />
+          <Bilgi etiket="Bitiş" deger={talep.completedAt ? saatYaz(talep.completedAt) : "—"} />
         </View>
       ) : null}
-      <View style={styles.satir}>
-        <MaterialCommunityIcons name="calendar-outline" size={16} color={renk.metinSoluk} />
-        <Text style={yazi.soluk}>{gunYaz(talep.appointmentDate)}</Text>
-      </View>
-      {talep.assignedTechnicianName ? (
+
+      <View style={styles.alt}>
         <View style={styles.satir}>
-          <MaterialCommunityIcons name="account-outline" size={16} color={renk.metinSoluk} />
-          <Text style={yazi.soluk}>{talep.assignedTechnicianName}</Text>
+          <MaterialCommunityIcons name="calendar-outline" size={15} color={renk.metinSoluk} />
+          <Text style={yazi.soluk}>{gunYaz(talep.appointmentDate)}</Text>
         </View>
-      ) : null}
-      {talep.quotedTotalAmount !== null ? <Text style={styles.teklif}>Teklif: {paraYaz(talep.quotedTotalAmount)}</Text> : null}
+        {!usta && talep.assignedTechnicianName ? (
+          <View style={styles.satir}>
+            <MaterialCommunityIcons name="account-hard-hat-outline" size={15} color={renk.metinSoluk} />
+            <Text style={yazi.soluk}>{talep.assignedTechnicianName}</Text>
+          </View>
+        ) : null}
+        <View style={{ flex: 1 }} />
+        <Text style={styles.kod}>{talep.code}</Text>
+      </View>
+      {!usta && talep.quotedTotalAmount !== null ? <Text style={styles.teklif}>Teklif: {paraYaz(talep.quotedTotalAmount)}</Text> : null}
     </Pressable>
+  );
+}
+
+function Bilgi({ etiket, deger }: { etiket: string; deger: string }) {
+  return (
+    <View style={{ flex: 1 }}>
+      <Text style={styles.seritEtiket}>{etiket}</Text>
+      <Text style={styles.seritDeger} numberOfLines={1}>
+        {deger}
+      </Text>
+    </View>
   );
 }
 
@@ -47,8 +75,13 @@ const styles = StyleSheet.create({
     padding: bosluk.lg,
     gap: bosluk.xs + 2,
   },
-  ust: { flexDirection: "row", alignItems: "flex-start", gap: bosluk.sm },
-  satir: { flexDirection: "row", alignItems: "center", gap: bosluk.sm },
-  teklif: { marginTop: bosluk.xs, fontSize: 16, fontWeight: "800", color: renk.metin },
+  rozetler: { flexDirection: "row", alignItems: "center", gap: bosluk.sm },
+  serit: { flexDirection: "row", gap: bosluk.sm, backgroundColor: renk.arkaplan, borderRadius: yaricap.sm, padding: bosluk.md, marginTop: bosluk.xs },
+  seritEtiket: { fontSize: 11, color: renk.metinSoluk },
+  seritDeger: { fontSize: 13, fontWeight: "700", color: renk.metin },
+  alt: { flexDirection: "row", alignItems: "center", gap: bosluk.md, borderTopWidth: 1, borderTopColor: renk.kenarlik, paddingTop: bosluk.sm, marginTop: bosluk.xs },
+  satir: { flexDirection: "row", alignItems: "center", gap: 5 },
+  kod: { fontSize: 12, color: renk.metinSoluk, fontFamily: "monospace" },
+  teklif: { fontSize: 16, fontWeight: "800", color: renk.metin },
   bekliyor: { fontSize: 13, fontWeight: "700", color: renk.vurgu },
 });

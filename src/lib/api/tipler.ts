@@ -222,6 +222,10 @@ export type TalepOzeti = {
   marinaNameSnapshot: string | null;
   appointmentDate: string;
   isPriority?: boolean;
+  startedAt?: string | null;
+  completedAt?: string | null;
+  boatEngineHours?: number | null;
+  customerName?: string | null;
   inspectionFeeTotal: number;
   quotedTotalAmount: number | null;
   currency: string;
@@ -407,4 +411,15 @@ export type BekleyenRandevuDegisikligi = {
   requestedAppointmentDate: string;
   reason: string | null;
   requestedAt: string;
+};
+
+// --- Ana sayfa özetleri ---
+export type UstaGenelBakis = {
+  openCount: number;
+  todayCount: number;
+  awaitingAcceptanceCount: number;
+  completedThisMonth: number;
+  completedTotal: number;
+  rating: number | null;
+  ratingCount: number;
 };

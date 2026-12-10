@@ -14,6 +14,6 @@ export default function Acilis() {
     );
   }
   if (rol === "Customer") return <Redirect href="/(musteri)/(sekmeler)/kesfet" />;
-  if (rol === "Technician") return <Redirect href="/(usta)/(sekmeler)/islerim" />;
+  if (rol === "Technician") return <Redirect href="/(usta)/(sekmeler)/genel" />;
   return <Redirect href="/giris" />;
 }

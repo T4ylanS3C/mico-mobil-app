@@ -52,7 +52,7 @@ export default function UstaIslerim() {
         />
       ) : (
         liste.map((t) => (
-          <TalepKarti key={t.id} talep={t} basildi={() => router.push({ pathname: "/(usta)/is/[id]", params: { id: t.id } })} />
+          <TalepKarti usta key={t.id} talep={t} basildi={() => router.push({ pathname: "/(usta)/is/[id]", params: { id: t.id } })} />
         ))
       )}
     </Ekran>
