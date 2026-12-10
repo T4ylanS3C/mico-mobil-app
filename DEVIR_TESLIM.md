@@ -15,7 +15,7 @@ belgelere geç. Bu belge diğerlerini tekrar etmez, yalnızca yol gösterir.
     yönetimi, otomatik raporlar). Ekranlar Figma prototipine göre, kendi görünümümüzle (antrasit, kum, mercan) yapıldı.
   - Akış: talep → usta ataması → teklif → demo kart ödemesi ya da paket hakkı → iş (yapılan işler listesi) →
     tamamlama → tekne karnesi → değerlendirme. Abonelik (Miço Başlangıç/Standart/VIP), push bildirimi, PDF tekne raporu.
-  - Mobil: 39 birim testi, `tsc` temiz. Backend: `npm run test:akis` ile 145 kontrol. Sunum verisi: `npm run demo:veri`.
+  - Mobil: 39 birim testi, `tsc` temiz. Backend: `npm run test:akis` ile 154 kontrol. Sunum verisi: `npm run demo:veri`.
   - Web paneli (`http://BACKEND_ADRESI:3000/panel`) de çalışmaya devam ediyor; aynı işler artık mobilde de var.
   - Uygulama üç yoldan açılır: bilgisayarda tarayıcı (`npx expo start --web` → localhost:8081), telefonda Expo Go,
     Android emülatörü. Gerçek simgeli APK için `eas build -p android --profile preview`.

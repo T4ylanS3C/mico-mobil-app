@@ -38,7 +38,7 @@ bu akışı ve çevresini kapsar. Her senaryonun yanına sonucu (✅ geçti / �
 
 ### Prototipten eklenen özellikler (11.12.2026)
 
-Aşağıdakiler Figma prototipine göre eklendi. Backend tarafı `npm run test:akis` ile (145 kontrol), ekranlar web'de
+Aşağıdakiler Figma prototipine göre eklendi. Backend tarafı `npm run test:akis` ile (154 kontrol), ekranlar web'de
 gerçek tıklamalarla denendi. Telefonda da bir kez denenmeli.
 
 | # | Rol | Senaryo | Beklenen sonuç |
@@ -52,6 +52,9 @@ gerçek tıklamalarla denendi. Telefonda da bir kez denenmeli.
 | 29 | Yönetici | Yönetim > Usta ekle, yeni numarayla giriş yap | Usta akışı açılır |
 | 30 | Yönetici | Panel > Bakım önceliklendirme raporu | Tekneler gecikme durumuna göre sıralı |
 | 31 | Müşteri | Karne > PDF raporunu oluştur | Telefonda PDF paylaşımı, web'de yazdır penceresi |
+| 32 | Müşteri | Paket dışı bir hizmette "Aboneliğime ekle" | Aylık ücret artar, hizmet paket haklarında "ek hizmet" olarak görünür |
+| 33 | Yönetici | Emirler > + Yeni servis emri (müşteri, tekne, kategori, usta) | Müşteriye bildirim, seçilen ustaya atama |
+| 34 | Yönetici | Yönetim > Ustalar > İş ata | Teklif verilmemiş talepler listelenir, dokununca ustaya atanır |
 
 ### Koşum sırasında bulunan ve düzeltilen hatalar (10.12.2026)
 

@@ -171,7 +171,7 @@ döndüğü için mobilde tek bir ekranla gösterilir.
 
 ## X.9 Test
 
-- **Uçtan uca akış testi** (`npm run test:akis`): çalışan backend'e gerçek HTTP istekleri gönderen 145 kontrolden
+- **Uçtan uca akış testi** (`npm run test:akis`): çalışan backend'e gerçek HTTP istekleri gönderen 154 kontrolden
   oluşur. Müşteri, usta ve yönetici olarak giriş yapılır. Talep oluşturma, bildirim ve sayaç, takvim, randevu
   değişikliği (oluşturma, ikinci isteğin engellenmesi, geri çekme, geçmiş gün kontrolü, yönetici onayı), usta ataması,
   kabul ve red, teklif, onay, işin başlatılması, fotoğraflı ve ekip içi notlar, raporla tamamlama ve tekne karnesine
@@ -179,7 +179,7 @@ döndüğü için mobilde tek bir ekranla gösterilir.
   kurulmasından sonra da çalıştırılmış ve tüm kontrolleri geçmiştir. Demo ödeme (test kartları, gerçek kart reddi,
   3D Secure, banka reddi, çift ödeme) ve push (jeton kaydı, sahte push sunucusuna gönderim, tercih kapalıyken
   gönderilmemesi), abonelik ve paket hakkı, yapılan işler, değerlendirme, yönetici paneli, sistem yönetimi, raporlar
-  ve usta profili kontrolleriyle birlikte toplam 145 kontrol vardır.
+  ve usta profili kontrolleriyle birlikte toplam 154 kontrol vardır.
 - **Mobil birim testleri:** 39 test (API istemcisi, token yenileme, yardımcı fonksiyonlar).
 - **Kullanıcı testi (SUS):** [katılımcı sayısı, puan ve yorum eklenecek]
 
