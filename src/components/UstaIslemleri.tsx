@@ -3,6 +3,7 @@ import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import type { YuklenenFoto } from "@/lib/api/dosyalar";
 import {
+  yapilanIsEkle,
   atamayiKabulEt,
   atamayiReddet,
   gunlukEkle,
@@ -209,6 +210,8 @@ export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: (
 
     case "Started":
       return (
+        <>
+        <YapilanIsler talep={talep} yenile={yenile} />
         <View style={styles.kutu}>
           <Text style={styles.baslik}>İş devam ediyor</Text>
           {panel === "gunluk" ? (
@@ -265,10 +268,17 @@ export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: (
           ) : (
             <>
               <Dugme ikincil yazi="İlerleme notu / fotoğraf ekle" basildi={() => ac("gunluk")} />
-              <Dugme yazi="İşi tamamla" basildi={() => ac("tamamla")} />
+              <Dugme
+                yazi="İşi tamamla"
+                basildi={() => {
+                  if (!ozet.trim() && talep.workItems?.length) setOzet(talep.workItems.map((w) => w.text).join(". "));
+                  ac("tamamla");
+                }}
+              />
             </>
           )}
         </View>
+        </>
       );
 
     default:
@@ -276,7 +286,44 @@ export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: (
   }
 }
 
+// İş sürerken ustanın madde madde eklediği "Yapılan işler" (müşteri anlık görür, tamamlanınca karneye geçer).
+function YapilanIsler({ talep, yenile }: { talep: TalepDetayi; yenile: () => void }) {
+  const [madde, setMadde] = useState("");
+  const [yukleniyor, setYukleniyor] = useState(false);
+  const [hata, setHata] = useState<string | null>(null);
+  const ekle = async () => {
+    if (!madde.trim()) return;
+    setYukleniyor(true);
+    setHata(null);
+    try {
+      await yapilanIsEkle(talep.id, madde.trim());
+      setMadde("");
+      yenile();
+    } catch (e) {
+      setHata(e instanceof Error ? e.message : "Eklenemedi.");
+    } finally {
+      setYukleniyor(false);
+    }
+  };
+  return (
+    <View style={styles.kutu}>
+      <Text style={styles.baslik}>Yapılan işler</Text>
+      <Text style={yazi.soluk}>Her adımı kısa bir madde olarak ekleyin. Telefon klavyesindeki mikrofonla sesli de yazabilirsiniz.</Text>
+      {(talep.workItems ?? []).map((w) => (
+        <View key={w.id} style={styles.madde}>
+          <Text style={{ color: renk.basari, fontWeight: "800" }}>✓</Text>
+          <Text style={[yazi.govde, { flex: 1 }]}>{w.text}</Text>
+        </View>
+      ))}
+      <MetinGirdisi etiket="Yeni madde" value={madde} onChangeText={setMadde} placeholder="Pompa söküldü; impeller hasarlı" maxLength={300} onSubmitEditing={ekle} />
+      {hata ? <Text style={styles.hata}>{hata}</Text> : null}
+      <Dugme yazi="Yapılanlara ekle" basildi={ekle} yukleniyor={yukleniyor} pasif={!madde.trim()} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  madde: { flexDirection: "row", gap: bosluk.sm, alignItems: "flex-start", backgroundColor: renk.arkaplan, borderRadius: yaricap.sm, padding: bosluk.md },
   paket: { color: renk.birincil, fontWeight: "700", backgroundColor: renk.birincilAcik, padding: bosluk.sm, borderRadius: yaricap.sm, overflow: "hidden" },
   kutu: {
     backgroundColor: renk.kart,

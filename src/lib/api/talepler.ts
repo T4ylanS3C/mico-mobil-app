@@ -54,6 +54,9 @@ export const isiTamamla = (
     govde({ status: "Completed", note: null, assetIds: fotoKimlikleri, engineHours: motorSaati, report: rapor }),
   );
 
+export const yapilanIsEkle = (id: string, metin: string) =>
+  istek<unknown>(`/api/requests/${id}/logs`, govde({ text: metin, assetIds: [], isWorkItem: true }));
+
 export const gunlukEkle = (id: string, metin: string, fotoKimlikleri: string[], dahili: boolean) =>
   istek<unknown>(`/api/requests/${id}/logs`, govde({ text: metin, assetIds: fotoKimlikleri, isInternal: dahili }));
 

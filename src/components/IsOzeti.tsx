@@ -6,6 +6,7 @@ import { paraYaz, zamanYaz } from "@/lib/metin";
 import { gunYaz } from "@/lib/tarih";
 import { durumEtiketi, durumRengi } from "@/lib/talepDurumu";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
+import { IsAkisi } from "./IsAkisi";
 import { DurumRozeti } from "./DurumRozeti";
 
 function Foto({ ek }: { ek: Ek }) {
@@ -38,7 +39,7 @@ function Satir({ simge, metin }: { simge: React.ComponentProps<typeof MaterialCo
 
 // Müşteri ve usta iş detayının ortak gövdesi: durum, yer, randevu, usta, açıklama, fotoğraflar,
 // teklif ve fotoğraflı süreç (zaman çizelgesi + iş günlükleri). Role özel eylemler ekranlarda eklenir.
-export function IsOzeti({ talep: t }: { talep: TalepDetayi }) {
+export function IsOzeti({ talep: t, yapilanlariGizle }: { talep: TalepDetayi; yapilanlariGizle?: boolean }) {
   return (
     <>
       <View style={styles.ust}>
@@ -46,12 +47,26 @@ export function IsOzeti({ talep: t }: { talep: TalepDetayi }) {
         <DurumRozeti durum={t.status} />
       </View>
 
+      <IsAkisi durum={t.status} />
+
       <View style={styles.kutu}>
         <Satir simge="sail-boat" metin={[t.boatNameSnapshot, t.marinaNameSnapshot].filter(Boolean).join(" · ") || "—"} />
         <Satir simge="calendar-outline" metin={gunYaz(t.appointmentDate)} />
         <Satir simge="account-outline" metin={t.assignedTechnicianName ?? "Usta henüz atanmadı"} />
         {t.locationNote ? <Satir simge="map-marker-outline" metin={t.locationNote} /> : null}
       </View>
+
+      {!yapilanlariGizle && (t.workItems ?? []).length > 0 ? (
+        <View style={styles.kutu}>
+          <Text style={styles.bolum}>YAPILAN İŞLER</Text>
+          {(t.workItems ?? []).map((w) => (
+            <View key={w.id} style={{ flexDirection: "row", gap: bosluk.sm, alignItems: "flex-start" }}>
+              <MaterialCommunityIcons name="check-circle" size={18} color={renk.basari} />
+              <Text style={[yazi.govde, { flex: 1 }]}>{w.text}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
 
       {t.customerNote || t.attachments.length > 0 ? (
         <View style={styles.kutu}>

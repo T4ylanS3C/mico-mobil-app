@@ -96,7 +96,27 @@ export function ServisBolumu({ tekneId }: { tekneId: string }) {
             {k.providerName ? ` · ${k.providerName}` : ""}
             {k.serviceRequestCode ? ` · ${k.serviceRequestCode}` : ""}
           </Text>
-          {k.parts.length > 0 ? <Text style={yazi.govde}>Parçalar: {k.parts.join(", ")}</Text> : null}
+          {(k.workItems ?? []).map((w, i) => (
+            <Text key={i} style={yazi.govde}>
+              <Text style={{ color: renk.basari, fontWeight: "800" }}>✓ </Text>
+              {w}
+            </Text>
+          ))}
+          {k.parts.length > 0 ? (
+            <View style={styles.parcalar}>
+              {k.parts.map((p) => (
+                <Text key={p} style={styles.parca}>
+                  {p}
+                </Text>
+              ))}
+            </View>
+          ) : null}
+          {k.notes ? (
+            <View style={styles.not}>
+              <Text style={styles.notBaslik}>⚠ Teknisyen notu</Text>
+              <Text style={styles.notYazi}>{k.notes}</Text>
+            </View>
+          ) : null}
           {k.engineHours !== null ? <Text style={yazi.soluk}>Motor saati: {k.engineHours}</Text> : null}
           {k.source === "Manual" ? (
             <Pressable onPress={() => sil(k.id, k.title)} hitSlop={8}>
@@ -136,6 +156,11 @@ export function ServisBolumu({ tekneId }: { tekneId: string }) {
 }
 
 const styles = StyleSheet.create({
+  parcalar: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  parca: { fontSize: 12, color: renk.metin, backgroundColor: renk.arkaplan, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
+  not: { backgroundColor: "#FFF8E6", borderColor: "#F2D48A", borderWidth: 1, borderRadius: 10, padding: 10, gap: 2 },
+  notBaslik: { color: "#9A5B00", fontWeight: "800", fontSize: 13 },
+  notYazi: { color: "#7A4A00", fontSize: 13 },
   kutu: {
     backgroundColor: renk.kart,
     borderRadius: yaricap.md,

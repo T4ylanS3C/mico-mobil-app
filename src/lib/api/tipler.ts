@@ -291,7 +291,10 @@ export type TalepDetayi = TalepOzeti & {
   pendingAppointmentChange?: BekleyenRandevuDegisikligi | null;
   timeline: ZamanCizelgesiKaydi[];
   payment?: OdemeBilgisi | null;
+  workItems?: YapilanIs[];
 };
+
+export type YapilanIs = { id: string; text: string; loggedAt: string; authorName: string | null };
 
 // Başarılı ödeme (kartın yalnız son 4 hanesi)
 export type OdemeBilgisi = {
@@ -377,6 +380,7 @@ export type ServisKaydi = {
   cost: number | null;
   currency: string;
   serviceRequestCode: string | null;
+  workItems?: string[];
 };
 
 export type ServisKaydiGirdisi = {

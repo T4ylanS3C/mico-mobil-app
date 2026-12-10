@@ -22,7 +22,7 @@ export default function UstaIsDetayi() {
       {t ? (
         <>
           <UstaIslemleri talep={t} yenile={is.yenile} />
-          <IsOzeti talep={t} />
+          <IsOzeti talep={t} yapilanlariGizle={t.status === "Started"} />
         </>
       ) : null}
     </Ekran>
