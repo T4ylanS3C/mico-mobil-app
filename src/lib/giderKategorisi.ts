@@ -8,6 +8,7 @@ export const giderEtiketi: Record<GiderKategorisi, string> = {
   Accessory: "Aksesuar",
   Utilities: "Faturalar",
   Dues: "Aidat",
+  Subscription: "Abonelik",
   Other: "Diğer",
 };
 

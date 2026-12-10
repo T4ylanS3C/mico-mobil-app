@@ -10,6 +10,7 @@ import { MetinGirdisi } from "@/components/MetinGirdisi";
 import { VeriDurumu } from "@/components/VeriDurumu";
 import { ZilDugmesi } from "@/components/ZilDugmesi";
 import { useOturum } from "@/context/OturumContext";
+import { tekneAboneligiGetir } from "@/lib/api/abonelik";
 import { giderOzeti, motorSaatiGuncelle, servisKayitlari } from "@/lib/api/karne";
 import { talepleriGetir } from "@/lib/api/talepler";
 import { tekneleriGetir } from "@/lib/api/tekneler";
@@ -42,14 +43,16 @@ export default function Ozet() {
 
   const servisler = useVeri(useCallback(() => (tekne ? servisKayitlari(tekne.id) : Promise.resolve([] as ServisKaydi[])), [tekne?.id]));
   const giderler = useVeri(useCallback(() => (tekne ? giderOzeti(tekne.id) : Promise.resolve(null)), [tekne?.id]));
+  const abonelik = useVeri(useCallback(() => (tekne ? tekneAboneligiGetir(tekne.id) : Promise.resolve(null)), [tekne?.id]));
 
-  const t1 = tekneler.sessizYenile, t2 = aktifIsler.sessizYenile, t3 = servisler.sessizYenile, t4 = giderler.sessizYenile;
+  const t1 = tekneler.sessizYenile, t2 = aktifIsler.sessizYenile, t3 = servisler.sessizYenile, t4 = giderler.sessizYenile, t5 = abonelik.sessizYenile;
   const yenile = useCallback(() => {
     t1();
     t2();
     t3();
     t4();
-  }, [t1, t2, t3, t4]);
+    t5();
+  }, [t1, t2, t3, t4, t5]);
   useOdaktaYenile(yenile);
 
   const ad = (kullanici?.fullName ?? "").trim().split(/\s+/)[0];
@@ -96,7 +99,8 @@ export default function Ozet() {
               </>
             ) : null}
             <View style={styles.rozetler}>
-              <Text style={[styles.rozet, { backgroundColor: renk.birincil }]}>{tekne.isPrimary ? "Birincil tekne" : "Tekne"}</Text>
+              <Text style={[styles.rozet, { backgroundColor: renk.birincil }]}>{abonelik.veri ? "Aktif" : tekne.isPrimary ? "Birincil tekne" : "Tekne"}</Text>
+              <Text style={[styles.rozet, { backgroundColor: "rgba(255,255,255,0.18)" }]}>{abonelik.veri ? abonelik.veri.plan.name : "İş başı"}</Text>
               {buTekneninIsleri.some((i) => i.status === "Approved" || i.status === "Started") ? (
                 <Text style={[styles.rozet, { backgroundColor: renk.mercan }]}>Serviste</Text>
               ) : buTekneninIsleri.length > 0 ? (
@@ -253,7 +257,7 @@ function HizliIslemler({ tekne, yenile }: { tekne: Tekne; yenile: () => void }) 
   const satirlar: { simge: keyof typeof MaterialCommunityIcons.glyphMap; yazi: string; git: () => void }[] = [
     { simge: "cash-multiple", yazi: "Giderleri görüntüle", git: () => router.push({ pathname: "/(musteri)/tekne/karne/[id]", params: { id: tekne.id } }) },
     { simge: "creation", yazi: "Sorunu tarif edin", git: () => router.push("/(musteri)/tarif-et") },
-    { simge: "card-account-details-star-outline", yazi: "Abonelik paketleri", git: () => router.push("/(musteri)/abonelik") },
+    { simge: "card-account-details-star-outline", yazi: "Abonelik haklarım", git: () => router.push({ pathname: "/(musteri)/abonelik", params: { tekneId: tekne.id } }) },
     { simge: "map-marker-outline", yazi: "Marinalar ve çekek yerleri", git: () => router.push("/(musteri)/marinalar") },
   ];
 

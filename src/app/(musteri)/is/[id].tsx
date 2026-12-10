@@ -24,6 +24,7 @@ export default function IsDetayi() {
   // Demo ödeme açıksa teklif onayı ödeme ekranından yapılır.
   const odemeli = fiyat.veri?.paymentMode === "demo";
   useOdaktaYenile(is.yenile); // ödeme ekranından dönünce güncel durum
+  const paketKapsami = !!is.veri?.subscriptionAllowanceName && is.veri?.quotedTotalAmount === 0;
   const t = is.veri;
   // İş sürerken ustanın notları, teklif ve durum değişiklikleri en geç ~2,5 sn içinde ekrana gelir.
   useAralikliYenile(is.sessizYenile, 2500, !!t && ["Requested", "Quoted", "Approved", "Started"].includes(t.status));
@@ -100,7 +101,9 @@ export default function IsDetayi() {
             <View style={styles.kutu}>
               <Text style={styles.baslik}>Teklif sizin onayınızı bekliyor</Text>
               <Text style={yazi.soluk}>
-                {odemeli
+                {paketKapsami
+                  ? `Bu iş paket hakkınızdan (${t.subscriptionAllowanceName}) karşılanıyor; ödeme alınmaz. Onaylarsanız usta işe başlar.`
+                  : odemeli
                   ? "Teklifi kartla ödeyerek onaylarsanız usta işe başlar (demo ödeme, gerçek para çekilmez). Reddederseniz talep kapanır."
                   : "Teklifi onaylarsanız usta işe başlar. Reddederseniz talep kapanır."}
               </Text>
@@ -120,7 +123,9 @@ export default function IsDetayi() {
               ) : (
                 <>
                   {hata ? <Text style={styles.hata}>{hata}</Text> : null}
-                  {odemeli ? (
+                  {paketKapsami ? (
+                    <Dugme yazi="Onayla (paket hakkı)" basildi={onayla} yukleniyor={onayliyor} />
+                  ) : odemeli ? (
                     <Dugme
                       yazi="Teklifi onayla ve öde"
                       basildi={() => router.push({ pathname: "/(musteri)/odeme/[id]", params: { id: t.id } })}

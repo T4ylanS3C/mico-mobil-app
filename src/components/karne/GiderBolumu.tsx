@@ -113,7 +113,7 @@ export function GiderBolumu({ tekneId }: { tekneId: string }) {
 
       {acik ? (
         <View style={{ gap: bosluk.md }}>
-          <KategoriCipleri cipler={giderKategorileri} secili={kategori} sec={(id) => id && setKategori(id as GiderKategorisi)} />
+          <KategoriCipleri cipler={giderKategorileri.filter((k) => k.id !== "Subscription")} secili={kategori} sec={(id) => id && setKategori(id as GiderKategorisi)} />
           <TarihGirdisi etiket="Tarih" deger={tarih} degisti={setTarih} enGec={new Date()} />
           <MetinGirdisi etiket="Açıklama *" value={aciklama} onChangeText={setAciklama} placeholder="Kalamış’ta yakıt dolumu" maxLength={300} />
           <MetinGirdisi etiket="Tutar (₺) *" value={tutar} onChangeText={setTutar} placeholder="9180" keyboardType="decimal-pad" />

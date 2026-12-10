@@ -146,13 +146,31 @@ export type AbonelikPaketi = {
   isHighlighted: boolean;
   canApplyOnline: boolean;
   autoRenews: boolean;
+  monthlyPrice: number | null;
+  priceNote: string | null;
+  allowances?: PaketHakki[];
 };
 
 export type PaketHakki = {
-  serviceCategoryId: string;
-  categoryName: string;
+  id: string;
+  name: string;
+  serviceCategoryId: string | null;
+  categoryName: string | null;
   quantity: number;
+  unitLabel: string;
+  isUnlimited: boolean;
   period: string;
+};
+
+export type TekneAboneligi = {
+  id: string;
+  status: "Active";
+  startedAt: string;
+  periodStart: string;
+  periodEnd: string;
+  monthlyPrice: number;
+  plan: AbonelikPaketi;
+  allowances: (PaketHakki & { used: number; remaining: number | null })[];
 };
 
 export type AbonelikPaketiDetayi = AbonelikPaketi & {
@@ -222,6 +240,7 @@ export type TalepOzeti = {
   marinaNameSnapshot: string | null;
   appointmentDate: string;
   isPriority?: boolean;
+  subscriptionAllowanceName?: string | null;
   startedAt?: string | null;
   completedAt?: string | null;
   boatEngineHours?: number | null;
@@ -324,6 +343,7 @@ export type TalepGirdisi = {
   customerNote: string | null;
   isPriority: false;
   attachmentAssetIds: string[];
+  useSubscription?: boolean;
 };
 
 export type TalepOlusturSonucu = {
@@ -379,6 +399,7 @@ export type GiderKategorisi =
   | "Accessory"
   | "Utilities"
   | "Dues"
+  | "Subscription"
   | "Other";
 
 export type Gider = {

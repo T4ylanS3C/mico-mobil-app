@@ -68,7 +68,8 @@ export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: (
 
   const teklifiGonder = () => {
     const miktar = sayi(tutar);
-    if (miktar === null || Number.isNaN(miktar) || miktar <= 0) return setHata("Geçerli bir teklif tutarı girin.");
+    const paket = !!talep.subscriptionAllowanceName;
+    if (miktar === null || Number.isNaN(miktar) || miktar < 0 || (miktar === 0 && !paket)) return setHata("Geçerli bir teklif tutarı girin.");
     void calistir(() => teklifVer(talep.id, miktar, not.trim() || null, kimlikler), () => {
       setTutar("");
       setNot("");
@@ -160,6 +161,9 @@ export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: (
       return (
         <View style={styles.kutu}>
           <Text style={styles.baslik}>Keşif sonrası teklif</Text>
+          {talep.subscriptionAllowanceName ? (
+            <Text style={styles.paket}>Paket kapsamında: {talep.subscriptionAllowanceName}. Paket hakkı içindeki işlem için 0 yazın; ek iş varsa tutarını girin.</Text>
+          ) : null}
           {panel === "teklif" ? (
             <>
               <MetinGirdisi etiket="Teklif tutarı (₺, KDV hariç)" value={tutar} onChangeText={setTutar} placeholder="18000" keyboardType="decimal-pad" />
@@ -273,6 +277,7 @@ export function UstaIslemleri({ talep, yenile }: { talep: TalepDetayi; yenile: (
 }
 
 const styles = StyleSheet.create({
+  paket: { color: renk.birincil, fontWeight: "700", backgroundColor: renk.birincilAcik, padding: bosluk.sm, borderRadius: yaricap.sm, overflow: "hidden" },
   kutu: {
     backgroundColor: renk.kart,
     borderRadius: yaricap.md,

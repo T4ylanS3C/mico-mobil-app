@@ -64,8 +64,8 @@ export function IsOzeti({ talep: t }: { talep: TalepDetayi }) {
       {t.quotedTotalAmount !== null ? (
         <View style={styles.kutu}>
           <Text style={styles.bolum}>USTA TEKLİFİ</Text>
-          <Text style={styles.tutar}>{paraYaz(t.quotedTotalAmount)}</Text>
-          <Text style={yazi.soluk}>KDV dahil</Text>
+          <Text style={styles.tutar}>{t.quotedTotalAmount === 0 && t.subscriptionAllowanceName ? "Paket kapsamında" : paraYaz(t.quotedTotalAmount)}</Text>
+          <Text style={yazi.soluk}>{t.subscriptionAllowanceName ? `Paket hakkı: ${t.subscriptionAllowanceName}` : "KDV dahil"}</Text>
           {t.quoteNote ? <Text style={yazi.govde}>{t.quoteNote}</Text> : null}
           {"payment" in t && t.payment ? (
             <Text style={styles.odendi}>

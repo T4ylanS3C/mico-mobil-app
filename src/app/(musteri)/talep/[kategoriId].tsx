@@ -16,9 +16,11 @@ import { useOdaktaYenile, useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Uyari } from "@/lib/uyari";
+import { TercihSatiri } from "@/components/TercihSatiri";
+import { tekneAboneligiGetir } from "@/lib/api/abonelik";
 
 // Keşif talebi: tekne, marina, randevu günü ve açıklama.
 export default function TalepFormu() {
@@ -43,6 +45,12 @@ export default function TalepFormu() {
   const [fotolar, setFotolar] = useState<YuklenenFoto[]>([]);
   const [yukleniyor, setYukleniyor] = useState(false);
   const [hata, setHata] = useState<string | null>(null);
+  const [paketten, setPaketten] = useState(true);
+
+  // Seçili teknenin aboneliğinde bu kategoride kalan hak varsa "Paket hakkımdan kullan" sunulur.
+  const abonelik = useVeri(useCallback(() => (tekneId ? tekneAboneligiGetir(tekneId) : Promise.resolve(null)), [tekneId]));
+  const hak = abonelik.veri?.allowances.find((h) => h.serviceCategoryId === kategoriId && (h.isUnlimited || (h.remaining ?? 0) > 0)) ?? null;
+  const paketKullan = !!hak && paketten;
 
   const sec = (id: string, marina: string | null) => {
     setTekneId(id);
@@ -82,6 +90,7 @@ export default function TalepFormu() {
         customerNote: aciklama.trim() || null,
         isPriority: false,
         attachmentAssetIds: fotolar.map((f) => f.assetId),
+        useSubscription: paketKullan,
       });
 
       Uyari.alert(
@@ -205,6 +214,15 @@ export default function TalepFormu() {
         fotolar={fotolar}
         degisti={setFotolar}
       />
+
+      {hak && abonelik.veri ? (
+        <TercihSatiri
+          baslik="Paket hakkımdan kullan"
+          aciklama={`${abonelik.veri.plan.name} · ${hak.name}: ${hak.isUnlimited ? "sınırsız" : `${hak.remaining} hak kaldı`}. Paket kapsamındaki işlerde ödeme alınmaz.`}
+          deger={paketten}
+          degisti={setPaketten}
+        />
+      ) : null}
 
       {gercekBedel === 0 ? (
         <Text style={yazi.soluk}>
