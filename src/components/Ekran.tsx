@@ -1,17 +1,19 @@
 import { ReactNode, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { DalgaDeseni } from "@/components/DalgaDeseni";
 import { bosluk, renk } from "@/theme";
 
 type Props = {
   children: ReactNode;
   kaydirilabilir?: boolean;
   yenile?: () => void; // verilirse ekran aşağı çekilerek yenilenir
+  koyu?: boolean; // antrasit zemin + dalga deseni (giriş ekranları)
 };
 
-// Her ekranın dış kabuğu: güvenli alan + açık mavi arka plan.
+// Her ekranın dış kabuğu: güvenli alan + kum rengi zemin (koyu=true ise antrasit).
 // Klavye açılınca odaktaki alan görünür kalır; boş yere dokununca klavye kapanır.
-export function Ekran({ children, kaydirilabilir = true, yenile }: Props) {
+export function Ekran({ children, kaydirilabilir = true, yenile, koyu }: Props) {
   const [yenileniyor, setYenileniyor] = useState(false);
 
   const cek = () => {
@@ -21,7 +23,8 @@ export function Ekran({ children, kaydirilabilir = true, yenile }: Props) {
   };
 
   return (
-    <SafeAreaView style={styles.kok} edges={["top"]}>
+    <SafeAreaView style={[styles.kok, koyu && styles.koyu]} edges={["top"]}>
+      {koyu ? <DalgaDeseni /> : null}
       {kaydirilabilir ? (
         <ScrollView
           contentContainerStyle={styles.icerik}
@@ -41,5 +44,6 @@ export function Ekran({ children, kaydirilabilir = true, yenile }: Props) {
 
 const styles = StyleSheet.create({
   kok: { flex: 1, backgroundColor: renk.arkaplan },
+  koyu: { backgroundColor: renk.birincilKoyu, overflow: "hidden" },
   icerik: { padding: bosluk.lg, paddingBottom: 120, gap: bosluk.lg },
 });

@@ -1,17 +1,17 @@
 import { StyleSheet, Text, TextInput, TextInputProps, View } from "react-native";
 import { bosluk, renk, yaricap } from "@/theme";
 
-type Props = TextInputProps & { etiket: string };
+type Props = TextInputProps & { etiket: string; koyu?: boolean };
 
 // Etiketli metin girişi (telefon, kod, ad soyad...).
-export function MetinGirdisi({ etiket, style, ...diger }: Props) {
+export function MetinGirdisi({ etiket, koyu, style, ...diger }: Props) {
   return (
     <View style={styles.kap}>
-      <Text style={styles.etiket}>{etiket}</Text>
+      <Text style={[styles.etiket, koyu && { color: renk.koyuUzeriSoluk }]}>{etiket}</Text>
       <TextInput
-        placeholderTextColor={renk.metinSoluk}
+        placeholderTextColor={koyu ? "#8E9CA2" : renk.metinSoluk}
         autoCorrect={false}
-        style={[styles.girdi, style]}
+        style={[styles.girdi, koyu && styles.koyuGirdi, style]}
         {...diger}
       />
     </View>
@@ -31,4 +31,5 @@ const styles = StyleSheet.create({
     fontSize: 17,
     color: renk.metin,
   },
+  koyuGirdi: { backgroundColor: renk.koyuKart, borderColor: renk.koyuKenarlik, color: "#FFFFFF" },
 });

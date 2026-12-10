@@ -7,7 +7,8 @@ import { GeriBasligi } from "@/components/GeriBasligi";
 import { MetinGirdisi } from "@/components/MetinGirdisi";
 import { useOturum } from "@/context/OturumContext";
 import { otpDogrula, otpIste } from "@/lib/api/auth";
-import { renk, yazi } from "@/theme";
+import { StatusBar } from "expo-status-bar";
+import { renk } from "@/theme";
 
 // Kod doğrulama (POST /api/auth/otp/verify): başarılıysa oturum açılır, rolüne göre akışa gidilir.
 export default function Dogrulama() {
@@ -52,11 +53,13 @@ export default function Dogrulama() {
   };
 
   return (
-    <Ekran>
-      <GeriBasligi baslik="Kodu doğrulayın" />
-      <Text style={yazi.soluk}>{telefon} numarasına gönderilen kodu girin.</Text>
+    <Ekran koyu>
+      <StatusBar style="light" />
+      <GeriBasligi koyu baslik="Kodu doğrulayın" />
+      <Text style={styles.soluk}>{telefon} numarasına gönderilen kodu girin.</Text>
 
       <MetinGirdisi
+        koyu
         etiket="Doğrulama kodu"
         value={kod}
         onChangeText={setKod}
@@ -70,6 +73,7 @@ export default function Dogrulama() {
       <Dugme yazi="Giriş yap" basildi={dogrula} yukleniyor={yukleniyor} pasif={kod.trim().length < 4} />
       <Dugme
         ikincil
+        koyu
         yazi={saniye > 0 ? `Tekrar gönder (${saniye} sn)` : "Kodu tekrar gönder"}
         basildi={tekrarGonder}
         pasif={saniye > 0}
@@ -79,5 +83,6 @@ export default function Dogrulama() {
 }
 
 const styles = StyleSheet.create({
-  hata: { color: renk.hata, fontWeight: "600" },
+  hata: { color: "#FF9B85", fontWeight: "600" },
+  soluk: { fontSize: 13, color: renk.koyuUzeriSoluk },
 });

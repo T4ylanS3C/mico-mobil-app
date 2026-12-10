@@ -169,6 +169,9 @@ export type Tekne = {
   model: string | null;
   productionYear: number | null;
   lengthInMeters: number | null;
+  boatType?: string | null;
+  hullNumber?: string | null;
+  registryPort?: string | null;
   engineManufacturer: string | null;
   engineModel: string | null;
   homeMarinaId: string | null;
@@ -194,6 +197,9 @@ export type TekneGirdisi = {
   isPrimary: boolean;
   engineManufacturer: string | null;
   engineModel: string | null;
+  boatType: string | null;
+  hullNumber: string | null;
+  registryPort: string | null;
 };
 
 // --- Talepler ---
@@ -211,9 +217,11 @@ export type TalepOzeti = {
   code: string;
   status: TalepDurumu;
   serviceNameSnapshot: string;
+  boatId?: string | null;
   boatNameSnapshot: string | null;
   marinaNameSnapshot: string | null;
   appointmentDate: string;
+  isPriority?: boolean;
   inspectionFeeTotal: number;
   quotedTotalAmount: number | null;
   currency: string;

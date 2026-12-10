@@ -4,14 +4,14 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { bosluk, renk, yazi } from "@/theme";
 
 // Ayrıntı ekranlarının üst çubuğu: geri oku + başlık.
-export function GeriBasligi({ baslik }: { baslik: string }) {
+export function GeriBasligi({ baslik, koyu }: { baslik: string; koyu?: boolean }) {
   const router = useRouter();
   return (
     <View style={styles.satir}>
       <Pressable onPress={() => router.back()} hitSlop={12} style={styles.geri}>
-        <MaterialCommunityIcons name="chevron-left" size={28} color={renk.metin} />
+        <MaterialCommunityIcons name="chevron-left" size={28} color={koyu ? "#FFFFFF" : renk.metin} />
       </Pressable>
-      <Text style={[yazi.altBaslik, styles.baslik]} numberOfLines={1}>
+      <Text style={[yazi.altBaslik, styles.baslik, koyu && { color: "#FFFFFF" }]} numberOfLines={1}>
         {baslik}
       </Text>
     </View>
