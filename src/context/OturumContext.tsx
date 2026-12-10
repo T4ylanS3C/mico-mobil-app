@@ -6,8 +6,8 @@ import type { Kullanici, Tokenlar } from "@/lib/api/tipler";
 import { refreshTokenOku, refreshTokenSil, refreshTokenYaz } from "@/lib/depo";
 import { pushKaydi, pushKaydiniSil } from "@/lib/push";
 
-// Mobilde yalnızca Müşteri ve Usta akışı var; Admin web panelinde kalır.
-export type Rol = "Customer" | "Technician";
+// Üç rol de mobilde: tekne sahibi, usta ve yönetici (operasyon). Web paneli de aynı uçlarla çalışmaya devam eder.
+export type Rol = "Customer" | "Technician" | "Admin";
 
 type Oturum = {
   hazir: boolean; // açılışta kayıtlı oturum denetlendi mi
@@ -51,11 +51,9 @@ export function OturumSaglayici({ children }: { children: ReactNode }) {
       if (eski) {
         try {
           const t = await tokenYenile(eski);
-          if (t.user.role !== "Admin") {
-            await refreshTokenYaz(t.refreshToken);
-            jetonYonetici.erisimAyarla(t.accessToken);
-            setKullanici(t.user);
-          }
+          await refreshTokenYaz(t.refreshToken);
+          jetonYonetici.erisimAyarla(t.accessToken);
+          setKullanici(t.user);
         } catch (e) {
           if (e instanceof ApiHatasi) await refreshTokenSil(); // ağ hatasında token korunur
         }
@@ -65,15 +63,6 @@ export function OturumSaglayici({ children }: { children: ReactNode }) {
   }, []);
 
   const girisTamamla = useCallback(async (t: Tokenlar) => {
-    if (t.user.role === "Admin") {
-      // Sunucu token üretti ama mobilde yönetici akışı yok: oturumu hemen kapat.
-      try {
-        await apiCikis(t.refreshToken);
-      } catch {
-        // kapatılamazsa token zaten saklanmıyor
-      }
-      throw new Error("Yönetici hesapları mobil uygulamadan giriş yapamaz, web panelini kullanın.");
-    }
     await refreshTokenYaz(t.refreshToken);
     jetonYonetici.erisimAyarla(t.accessToken);
     setKullanici(t.user);
@@ -92,7 +81,7 @@ export function OturumSaglayici({ children }: { children: ReactNode }) {
 
   // Gerçek oturum açılınca (önizleme değil) cihazı push bildirimleri için kaydet.
   useEffect(() => {
-    if (kullanici && kullanici.id !== "onizleme" && kullanici.role !== "Admin") void pushKaydi();
+    if (kullanici && kullanici.id !== "onizleme") void pushKaydi();
   }, [kullanici?.id]);
 
   const cikisYap = useCallback(async () => {
@@ -114,7 +103,7 @@ export function OturumSaglayici({ children }: { children: ReactNode }) {
     () => ({
       hazir,
       kullanici,
-      rol: kullanici && kullanici.role !== "Admin" ? kullanici.role : null,
+      rol: kullanici ? kullanici.role : null,
       girisTamamla,
       onizlemeGirisi,
       cikisYap,

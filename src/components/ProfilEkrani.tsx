@@ -14,7 +14,7 @@ import type { Dil, Profil } from "@/lib/api/tipler";
 import { useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
 
-const rolAdi: Record<string, string> = { Customer: "Müşteri", Technician: "Usta" };
+const rolAdi: Record<string, string> = { Customer: "Tekne sahibi", Technician: "Usta", Admin: "Operasyon yöneticisi" };
 const diller = [
   { id: "Turkish", ad: "Türkçe" },
   { id: "English", ad: "English" },

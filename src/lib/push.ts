@@ -83,7 +83,7 @@ export function useBildirimYonlendirme(rol: Rol | null) {
     const ac = (yanit: Notifications.NotificationResponse | null) => {
       const talepId = yanit?.notification.request.content.data?.serviceRequestId;
       if (typeof talepId !== "string" || !talepId) return;
-      const pathname = rol === "Technician" ? "/(usta)/is/[id]" : "/(musteri)/is/[id]";
+      const pathname = rol === "Technician" ? "/(usta)/is/[id]" : rol === "Admin" ? "/(yonetici)/is/[id]" : "/(musteri)/is/[id]";
       router.push({ pathname, params: { id: talepId } });
     };
 

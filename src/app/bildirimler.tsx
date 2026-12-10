@@ -13,7 +13,7 @@ import { zamanYaz } from "@/lib/metin";
 import { useVeri } from "@/lib/useVeri";
 import { bosluk, renk, yaricap, yazi } from "@/theme";
 
-// Bildirim kutusu (GET /api/notifications). Müşteri ve usta akışından zil ile açılır.
+// Bildirim kutusu (GET /api/notifications). Üç rolün de zil düğmesinden açılır.
 export default function Bildirimler() {
   const { hazir, kullanici } = useOturum();
   const router = useRouter();
@@ -41,6 +41,7 @@ export default function Bildirimler() {
     if (!b.serviceRequestId || b.type === "General") return;
     if (kullanici?.role === "Customer") router.push({ pathname: "/(musteri)/is/[id]", params: { id: b.serviceRequestId } });
     else if (kullanici?.role === "Technician") router.push({ pathname: "/(usta)/is/[id]", params: { id: b.serviceRequestId } });
+    else if (kullanici?.role === "Admin") router.push({ pathname: "/(yonetici)/is/[id]", params: { id: b.serviceRequestId } });
   };
 
   const oku = (b: Bildirim) => {

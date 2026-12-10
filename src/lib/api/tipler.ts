@@ -423,3 +423,44 @@ export type UstaGenelBakis = {
   rating: number | null;
   ratingCount: number;
 };
+
+// --- Yönetici (operasyon) ---
+export type YoneticiPanel = {
+  boatCount: number;
+  boatsAddedThisMonth: number;
+  boatsInService: number;
+  pendingCount: number;
+  unassignedCount: number;
+  appointmentChangeCount: number;
+  customerCount: number;
+  technicianCount: number;
+  revenueThisMonth: number;
+  revenueChangePercent: number | null;
+  completedThisYear: number;
+  statusDistribution: { status: TalepDurumu; count: number }[];
+  subscriptionDistribution: { plan: string; count: number }[];
+  recentActivity: {
+    serviceRequestId: string;
+    status: TalepDurumu;
+    at: string;
+    serviceName: string;
+    boatName: string | null;
+    technicianName: string | null;
+    amount: number | null;
+  }[];
+};
+
+export type YoneticiTalebi = TalepOzeti & { customerName: string | null; technicianId: string | null; assignmentAccepted: boolean };
+
+export type YoneticiUsta = { id: string; fullName: string | null; phoneNumber: string | null; openJobCount: number };
+
+export type RandevuIstegi = {
+  id: string;
+  serviceRequestId: string;
+  code: string;
+  customerName: string | null;
+  currentAppointmentDate: string;
+  requestedAppointmentDate: string;
+  reason: string | null;
+  requestedAt: string;
+};

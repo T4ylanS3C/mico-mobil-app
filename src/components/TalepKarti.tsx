@@ -11,7 +11,7 @@ const saatYaz = (iso: string) =>
 
 // İşlerim listesindeki talep kartı: durum ve acil etiketi, hizmet, tekne · marina, motor saati / başlangıç / bitiş
 // şeridi, randevu günü ve talep kodu. Usta görünümünde müşteri adı, müşteri görünümünde usta ve teklif gösterilir.
-export function TalepKarti({ talep, basildi, usta }: { talep: TalepOzeti; basildi: () => void; usta?: boolean }) {
+export function TalepKarti({ talep, basildi, usta, yonetici, uyari }: { talep: TalepOzeti; basildi: () => void; usta?: boolean; yonetici?: boolean; uyari?: string | null }) {
   const yer = [talep.boatNameSnapshot, talep.marinaNameSnapshot].filter(Boolean).join(" · ");
   const kabulBekliyor = !!talep.assignmentPendingUntil;
   const seritGoster = talep.boatEngineHours != null || talep.startedAt || talep.completedAt;
@@ -25,8 +25,9 @@ export function TalepKarti({ talep, basildi, usta }: { talep: TalepOzeti; basild
       </View>
       <Text style={yazi.altBaslik}>{talep.serviceNameSnapshot}</Text>
       {yer ? <Text style={yazi.soluk}>{yer}</Text> : null}
-      {usta && talep.customerName ? <Text style={yazi.soluk}>Müşteri: {talep.customerName}</Text> : null}
-      {kabulBekliyor ? <Text style={styles.bekliyor}>Kabulünüzü bekliyor</Text> : null}
+      {(usta || yonetici) && talep.customerName ? <Text style={yazi.soluk}>Müşteri: {talep.customerName}</Text> : null}
+      {uyari ? <Text style={styles.bekliyor}>{uyari}</Text> : null}
+      {kabulBekliyor && !yonetici ? <Text style={styles.bekliyor}>Kabulünüzü bekliyor</Text> : null}
 
       {seritGoster ? (
         <View style={styles.serit}>
